@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="PowerConsumerDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://gameplay/power/power_consumer_definition.gd" id="1_definition"]
+
+[resource]
+script = ExtResource("1_definition")
+object_id = &"BUILD_LAMP"
+power_kw = 0.2

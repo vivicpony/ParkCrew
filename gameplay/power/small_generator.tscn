@@ -1,0 +1,78 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://gameplay/power/generator_control_panel.gd" id="1_panel"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_body"]
+albedo_color = Color(0.17, 0.23, 0.19, 1)
+metallic = 0.35
+roughness = 0.58
+
+[sub_resource type="StandardMaterial3D" id="Mat_warning"]
+albedo_color = Color(0.95, 0.66, 0.08, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Mat_panel"]
+albedo_color = Color(0.09, 0.13, 0.15, 1)
+metallic = 0.55
+roughness = 0.48
+
+[sub_resource type="BoxMesh" id="Mesh_body"]
+size = Vector3(4, 2.5, 3)
+
+[sub_resource type="BoxShape3D" id="Shape_body"]
+size = Vector3(4, 2.5, 3)
+
+[sub_resource type="BoxMesh" id="Mesh_panel"]
+size = Vector3(0.75, 1.1, 0.25)
+
+[sub_resource type="BoxShape3D" id="Shape_panel"]
+size = Vector3(0.95, 1.35, 0.55)
+
+[node name="SmallGenerator" type="Node3D"]
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 1.25, 0)
+mesh = SubResource("Mesh_body")
+material_override = SubResource("Mat_body")
+
+[node name="WarningStripe" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 1.25, 1.515)
+scale = Vector3(3.2, 0.16, 0.08)
+mesh = SubResource("Mesh_panel")
+material_override = SubResource("Mat_warning")
+
+[node name="Collision" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 1.25, 0)
+shape = SubResource("Shape_body")
+
+[node name="ControlPanel" type="Area3D" parent="."]
+position = Vector3(0, 1.15, -1.62)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_panel")
+power_grid_path = NodePath("../../../../MatchSystems/PowerGrid")
+status_light_path = NodePath("StatusLight")
+status_label_path = NodePath("../StatusLabel")
+
+[node name="Mesh" type="MeshInstance3D" parent="ControlPanel"]
+mesh = SubResource("Mesh_panel")
+material_override = SubResource("Mat_panel")
+
+[node name="StatusLight" type="MeshInstance3D" parent="ControlPanel"]
+position = Vector3(0, 0.3, -0.15)
+scale = Vector3(0.26, 0.12, 0.2)
+mesh = SubResource("Mesh_panel")
+
+[node name="Collision" type="CollisionShape3D" parent="ControlPanel"]
+shape = SubResource("Shape_panel")
+
+[node name="StatusLabel" type="Label3D" parent="."]
+position = Vector3(0, 3.35, 0)
+billboard = 1
+no_depth_test = true
+text = "GENERATOR\nMAIN POWER OFFLINE"
+font_size = 28
+outline_size = 10
+modulate = Color(1, 0.4, 0.22, 1)

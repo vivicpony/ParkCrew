@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DrinkKioskDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://gameplay/buildings/drink_kiosk_definition.gd" id="1_definition"]
+
+[resource]
+script = ExtResource("1_definition")
+object_id = &"S02_DRINK"
+power_kw = 4.0
+stock_capacity = 48
+crate_size = 8
+crate_count = 6
+service_time_s = 4.0
+no_ice_service_penalty_s = 1.5
+queue_spacing_m = 0.8
+queue_capacity = 24
+low_stock_threshold = 14

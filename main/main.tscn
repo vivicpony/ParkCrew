@@ -1,0 +1,188 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://main/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://gameplay/world/prototype_park.tscn" id="2_world"]
+[ext_resource type="PackedScene" path="res://gameplay/player/player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://gameplay/day_cycle/game_phase_manager.gd" id="4_phase"]
+[ext_resource type="Resource" path="res://gameplay/day_cycle/default_day_schedule.tres" id="5_schedule"]
+[ext_resource type="Script" path="res://gameplay/economy/park_economy.gd" id="6_economy"]
+[ext_resource type="PackedScene" path="res://ui/hud/prototype_hud.tscn" id="7_hud"]
+[ext_resource type="Script" path="res://multiplayer/network_session.gd" id="8_network"]
+[ext_resource type="Script" path="res://persistence/save_game_manager.gd" id="9_save"]
+[ext_resource type="Script" path="res://gameplay/power/park_power_grid.gd" id="10_power"]
+[ext_resource type="Script" path="res://gameplay/economy/daily_finance_ledger.gd" id="11_ledger"]
+[ext_resource type="Script" path="res://gameplay/economy/prototype_park_flow.gd" id="12_flow"]
+[ext_resource type="PackedScene" path="res://gameplay/weather/weather_manager.tscn" id="13_weather"]
+[ext_resource type="Script" path="res://gameplay/construction/construction_manager.gd" id="14_construction"]
+[ext_resource type="Resource" path="res://gameplay/construction/definitions/bench.tres" id="15_bench"]
+[ext_resource type="Resource" path="res://gameplay/construction/definitions/trash_bin.tres" id="16_bin"]
+[ext_resource type="Resource" path="res://gameplay/construction/definitions/park_lamp.tres" id="17_lamp"]
+[ext_resource type="Script" path="res://gameplay/upgrades/upgrade_manager.gd" id="18_upgrade"]
+[ext_resource type="Script" path="res://multiplayer/remote_player_replicator.gd" id="19_player_replication"]
+[ext_resource type="PackedScene" path="res://multiplayer/remote_player_avatar.tscn" id="20_remote_avatar"]
+[ext_resource type="Script" path="res://gameplay/objectives/vertical_slice_objective_manager.gd" id="21_objectives"]
+[ext_resource type="Script" path="res://multiplayer/park_operations_replicator.gd" id="22_operations"]
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 1
+background_color = Color(0.42, 0.69, 0.88, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.72, 0.8, 0.9, 1)
+ambient_light_energy = 0.75
+tonemap_mode = 2
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="Match" type="Node" parent="."]
+
+[node name="WorldRoot" type="Node3D" parent="Match"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Match/WorldRoot"]
+environment = SubResource("Environment_main")
+
+[node name="Sun" type="DirectionalLight3D" parent="Match/WorldRoot"]
+rotation_degrees = Vector3(-52, -28, 0)
+light_color = Color(1, 0.93, 0.79, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="PrototypePark" parent="Match/WorldRoot" instance=ExtResource("2_world")]
+
+[node name="WeatherManager" parent="Match/WorldRoot" instance=ExtResource("13_weather")]
+unique_name_in_owner = true
+phase_manager_path = NodePath("../../MatchSystems/PhaseManager")
+
+[node name="ReplicatedActors" type="Node3D" parent="Match"]
+
+[node name="ReplicatedProps" type="Node3D" parent="Match"]
+
+[node name="MatchSystems" type="Node" parent="Match"]
+
+[node name="PhaseManager" type="Node" parent="Match/MatchSystems"]
+unique_name_in_owner = true
+script = ExtResource("4_phase")
+schedule = ExtResource("5_schedule")
+
+[node name="ParkEconomy" type="Node" parent="Match/MatchSystems"]
+unique_name_in_owner = true
+script = ExtResource("6_economy")
+starting_cash = 8000
+
+[node name="PowerGrid" type="Node" parent="Match/MatchSystems"]
+unique_name_in_owner = true
+script = ExtResource("10_power")
+source_capacity_kw = 120.0
+starts_online = false
+reserved_safety_margin_ratio = 0.1
+
+[node name="DailyFinanceLedger" type="Node" parent="Match/MatchSystems"]
+unique_name_in_owner = true
+script = ExtResource("11_ledger")
+economy_path = NodePath("../ParkEconomy")
+
+[node name="ConstructionManager" type="Node3D" parent="Match/MatchSystems"]
+unique_name_in_owner = true
+script = ExtResource("14_construction")
+player_path = NodePath("../../../LocalControllers/Player")
+economy_path = NodePath("../ParkEconomy")
+ledger_path = NodePath("../DailyFinanceLedger")
+phase_manager_path = NodePath("../PhaseManager")
+park_parent_path = NodePath("../../WorldRoot/PrototypePark")
+definitions = Array[BuildableDefinition]([ExtResource("15_bench"), ExtResource("16_bin"), ExtResource("17_lamp")])
+
+[node name="PrototypeParkFlow" type="Node" parent="Match/MatchSystems"]
+script = ExtResource("12_flow")
+phase_manager_path = NodePath("../PhaseManager")
+ledger_path = NodePath("../DailyFinanceLedger")
+power_grid_path = NodePath("../PowerGrid")
+crowd_path = NodePath("../../WorldRoot/PrototypePark/GuestCrowd")
+weather_manager_path = NodePath("../../WorldRoot/WeatherManager")
+drink_kiosk_path = NodePath("../../WorldRoot/PrototypePark/DrinkKiosk")
+ride_paths = Array[NodePath]([NodePath("../../WorldRoot/PrototypePark/Carousel"), NodePath("../../WorldRoot/PrototypePark/PirateShip")])
+staff_paths = Array[NodePath]([NodePath("../../WorldRoot/PrototypePark/RideOperator"), NodePath("../../WorldRoot/PrototypePark/Vendor"), NodePath("../../WorldRoot/PrototypePark/Cleaner")])
+
+[node name="UpgradeManager" type="Node" parent="Match/MatchSystems"]
+unique_name_in_owner = true
+script = ExtResource("18_upgrade")
+phase_manager_path = NodePath("../PhaseManager")
+economy_path = NodePath("../ParkEconomy")
+carousel_path = NodePath("../../WorldRoot/PrototypePark/Carousel")
+
+[node name="ObjectiveManager" type="Node" parent="Match/MatchSystems"]
+unique_name_in_owner = true
+script = ExtResource("21_objectives")
+carousel_path = NodePath("../../WorldRoot/PrototypePark/Carousel")
+pirate_ship_path = NodePath("../../WorldRoot/PrototypePark/PirateShip")
+construction_manager_path = NodePath("../ConstructionManager")
+phase_manager_path = NodePath("../PhaseManager")
+upgrade_manager_path = NodePath("../UpgradeManager")
+
+[node name="SaveGameManager" type="Node" parent="Match/MatchSystems"]
+unique_name_in_owner = true
+script = ExtResource("9_save")
+phase_manager_path = NodePath("../PhaseManager")
+economy_path = NodePath("../ParkEconomy")
+ride_paths = Array[NodePath]([NodePath("../../WorldRoot/PrototypePark/Carousel"), NodePath("../../WorldRoot/PrototypePark/PirateShip")])
+player_path = NodePath("../../../LocalControllers/Player")
+crowd_path = NodePath("../../WorldRoot/PrototypePark/GuestCrowd")
+power_grid_path = NodePath("../PowerGrid")
+ledger_path = NodePath("../DailyFinanceLedger")
+weather_manager_path = NodePath("../../WorldRoot/WeatherManager")
+staff_paths = Array[NodePath]([NodePath("../../WorldRoot/PrototypePark/RideOperator"), NodePath("../../WorldRoot/PrototypePark/Vendor"), NodePath("../../WorldRoot/PrototypePark/Cleaner")])
+construction_manager_path = NodePath("../ConstructionManager")
+upgrade_manager_path = NodePath("../UpgradeManager")
+objective_manager_path = NodePath("../ObjectiveManager")
+drink_kiosk_path = NodePath("../../WorldRoot/PrototypePark/DrinkKiosk")
+toilet_block_path = NodePath("../../WorldRoot/PrototypePark/ToiletBlock")
+workshop_path = NodePath("../../WorldRoot/PrototypePark/Workshop")
+utility_cart_path = NodePath("../../WorldRoot/PrototypePark/UtilityCart")
+
+[node name="LocalControllers" type="Node" parent="."]
+
+[node name="Player" parent="LocalControllers" instance=ExtResource("3_player")]
+unique_name_in_owner = true
+position = Vector3(0, 0.1, 35)
+rotation = Vector3(0, 0, 0)
+
+[node name="Network" type="Node" parent="."]
+
+[node name="NetworkSession" type="Node" parent="Network"]
+unique_name_in_owner = true
+script = ExtResource("8_network")
+default_port = 27341
+max_players = 4
+
+[node name="RemotePlayerReplicator" type="Node" parent="Network"]
+unique_name_in_owner = true
+script = ExtResource("19_player_replication")
+local_player_path = NodePath("../../LocalControllers/Player")
+avatar_parent_path = NodePath("../../Match/ReplicatedActors")
+avatar_scene = ExtResource("20_remote_avatar")
+ride_paths = Array[NodePath]([NodePath("../../Match/WorldRoot/PrototypePark/Carousel"), NodePath("../../Match/WorldRoot/PrototypePark/PirateShip")])
+
+[node name="ParkOperationsReplicator" type="Node" parent="Network"]
+unique_name_in_owner = true
+script = ExtResource("22_operations")
+crowd_path = NodePath("../../Match/WorldRoot/PrototypePark/GuestCrowd")
+drink_kiosk_path = NodePath("../../Match/WorldRoot/PrototypePark/DrinkKiosk")
+toilet_block_path = NodePath("../../Match/WorldRoot/PrototypePark/ToiletBlock")
+staff_paths = Array[NodePath]([NodePath("../../Match/WorldRoot/PrototypePark/RideOperator"), NodePath("../../Match/WorldRoot/PrototypePark/Vendor"), NodePath("../../Match/WorldRoot/PrototypePark/Cleaner")])
+
+[node name="UI" type="Node" parent="."]
+
+[node name="PrototypeHud" parent="UI" instance=ExtResource("7_hud")]
+phase_manager_path = NodePath("../../Match/MatchSystems/PhaseManager")
+economy_path = NodePath("../../Match/MatchSystems/ParkEconomy")
+ride_paths = Array[NodePath]([NodePath("../../Match/WorldRoot/PrototypePark/Carousel"), NodePath("../../Match/WorldRoot/PrototypePark/PirateShip")])
+player_path = NodePath("../../LocalControllers/Player")
+network_session_path = NodePath("../../Network/NetworkSession")
+save_manager_path = NodePath("../../Match/MatchSystems/SaveGameManager")
+power_grid_path = NodePath("../../Match/MatchSystems/PowerGrid")
+ledger_path = NodePath("../../Match/MatchSystems/DailyFinanceLedger")
+weather_manager_path = NodePath("../../Match/WorldRoot/WeatherManager")
+construction_manager_path = NodePath("../../Match/MatchSystems/ConstructionManager")
+upgrade_manager_path = NodePath("../../Match/MatchSystems/UpgradeManager")
+objective_manager_path = NodePath("../../Match/MatchSystems/ObjectiveManager")
+workshop_path = NodePath("../../Match/WorldRoot/PrototypePark/Workshop")
+crowd_path = NodePath("../../Match/WorldRoot/PrototypePark/GuestCrowd")

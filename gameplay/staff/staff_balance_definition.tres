@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StaffBalanceDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://gameplay/staff/staff_balance_definition.gd" id="1_definition"]
+
+[resource]
+script = ExtResource("1_definition")
+walking_energy_drain_per_s = 0.01
+working_energy_drain_per_s = 0.055
+low_energy_threshold = 30.0
+low_energy_speed_factor = 0.85
+task_reevaluation_s = 2.0
+skill_speed_factors = PackedFloat32Array(0.85, 0.95, 1, 1.1, 1.15)
+ride_operator_wage = 90
+vendor_wage = 85
+cleaner_wage = 75

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="UtilityCartDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://gameplay/vehicles/utility_cart_definition.gd" id="1_definition"]
+
+[resource]
+script = ExtResource("1_definition")
+object_id = &"V01_UTILITY_CART"
+length_m = 2.8
+width_m = 1.35
+height_m = 1.75
+mass_kg = 520.0
+seat_count = 2
+maximum_payload_kg = 350.0
+service_road_max_speed_mps = 12.0
+public_zone_max_speed_mps = 8.0
+crowd_max_speed_mps = 3.0
+reverse_max_speed_mps = 4.0
+turning_radius_m = 3.2
+acceleration_mps2 = 4.0
+service_brake_mps2 = 9.0
+emergency_brake_mps2 = 14.0
+coast_deceleration_mps2 = 1.5
+steering_deadzone = 0.05
+throttle_deadzone = 0.05
+driver_interaction_distance_m = 3.25
+authoritative_tick_rate_hz = 20.0
+input_send_rate_hz = 20.0
+transform_replication_rate_hz = 10.0
+input_timeout_s = 0.35
+interpolation_speed = 14.0
+network_snap_distance_m = 6.0

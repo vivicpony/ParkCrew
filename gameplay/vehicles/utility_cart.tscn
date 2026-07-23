@@ -1,0 +1,54 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://art/generated/vertical_slice/utility_cart.glb" id="1_visual"]
+[ext_resource type="Script" path="res://gameplay/vehicles/utility_cart.gd" id="2_cart"]
+[ext_resource type="Resource" path="res://gameplay/vehicles/utility_cart_definition.tres" id="3_definition"]
+[ext_resource type="Script" path="res://gameplay/vehicles/utility_cart_driver_seat.gd" id="4_seat"]
+
+[sub_resource type="BoxShape3D" id="Shape_body"]
+size = Vector3(2.8, 1.75, 1.35)
+
+[sub_resource type="BoxShape3D" id="Shape_driver_seat"]
+size = Vector3(1.0, 1.45, 0.65)
+
+[sub_resource type="BoxShape3D" id="Shape_safety_brake"]
+size = Vector3(1.7, 1.8, 1.8)
+
+[node name="UtilityCart" type="CharacterBody3D"]
+floor_snap_length = 0.25
+floor_stop_on_slope = true
+script = ExtResource("2_cart")
+definition = ExtResource("3_definition")
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.875, 0)
+shape = SubResource("Shape_body")
+
+[node name="DriverAnchor" type="Node3D" parent="."]
+position = Vector3(-0.95, 0.84, -0.24)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="ExitMarker" type="Node3D" parent="."]
+position = Vector3(-0.8, 0, -1.7)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="DriverSeat" type="Area3D" parent="."]
+position = Vector3(-0.85, 1.0, -0.98)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_seat")
+cart_path = NodePath("..")
+
+[node name="Collision" type="CollisionShape3D" parent="DriverSeat"]
+shape = SubResource("Shape_driver_seat")
+
+[node name="SafetyBrakeSensor" type="Area3D" parent="."]
+position = Vector3(-2.25, 0.95, 0)
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="Collision" type="CollisionShape3D" parent="SafetyBrakeSensor"]
+shape = SubResource("Shape_safety_brake")

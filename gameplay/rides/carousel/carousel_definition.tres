@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RideDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://gameplay/rides/ride_definition.gd" id="1_definition"]
+
+[resource]
+script = ExtResource("1_definition")
+object_id = &"R01_CAROUSEL_GOLDEN_CIRCLE"
+display_name = "Golden Circle Carousel"
+footprint_m = Vector2(16, 16)
+operational_envelope_m = Vector3(18, 9, 18)
+build_cost = 6500
+power_kw = 18.0
+capacity = 24
+queue_capacity = 48
+queue_spacing_m = 0.8
+ticket_price = 3
+load_time_s = 24.0
+cycle_time_s = 70.0
+unload_time_s = 16.0

@@ -1,0 +1,13 @@
+.godot/
+.mcp/
+.local/
+reference/godot-docs-html-stable/
+builds/
+exports/
+reports/
+mcp_bridge.gd
+mcp_bridge.gd.uid
+*.tmp
+*.log
+*.blend[0-9]
+*.kra~

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ToiletBlockDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://gameplay/buildings/toilet_block_definition.gd" id="1_definition"]
+
+[resource]
+script = ExtResource("1_definition")
+object_id = &"S07_TOILET"
+power_kw = 5.0
+stall_count = 8
+starting_open_stall_count = 4
+sink_count = 4
+average_use_time_s = 28.0
+soap_capacity = 100
+paper_capacity = 160
+refusal_cleanliness = 35.0
+cleaning_trigger = 70.0
+cleaning_time_s = 4.0
+cleaning_gain = 45.0
+cleanliness_cost_per_guest = 3.0
+restock_trigger_ratio = 0.3
+queue_spacing_m = 0.8
+queue_capacity = 40

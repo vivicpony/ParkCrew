@@ -1,0 +1,429 @@
+[gd_resource type="Resource" script_class="CarouselMaintenanceDefinition" load_steps=48 format=3]
+
+[ext_resource type="Script" path="res://gameplay/rides/carousel/carousel_maintenance_definition.gd" id="1_maintenance"]
+[ext_resource type="Script" path="res://gameplay/interactions/spatial/interaction_procedure_definition.gd" id="2_procedure"]
+[ext_resource type="Script" path="res://gameplay/interactions/spatial/interaction_action_definition.gd" id="3_action"]
+[ext_resource type="Script" path="res://gameplay/interactions/spatial/interaction_feedback_definition.gd" id="4_feedback"]
+[ext_resource type="Script" path="res://gameplay/interactions/spatial/interaction_feedback_phase_definition.gd" id="5_phase"]
+[ext_resource type="Script" path="res://gameplay/interactions/spatial/interaction_procedure_step_definition.gd" id="6_step"]
+
+[sub_resource type="Resource" id="FeedbackAnticipation"]
+script = ExtResource("5_phase")
+cue_id = &"carousel_component_contact"
+variant_ids = [&"wheel_grab", &"pin_touch", &"tool_contact"]
+priority = 62
+cooldown_s = 0.1
+audience_radius_m = 8.0
+max_concurrency = 4
+allow_local_prediction = true
+emits_audio = true
+caption_key = &"carousel_component_contact_caption"
+
+[sub_resource type="Resource" id="FeedbackProgress"]
+script = ExtResource("5_phase")
+cue_id = &"carousel_component_progress"
+variant_ids = [&"detent_step", &"ratchet_stroke", &"belt_feed"]
+priority = 58
+cooldown_s = 0.1
+audience_radius_m = 8.0
+max_concurrency = 3
+allow_local_prediction = true
+emits_audio = true
+caption_key = &"carousel_component_progress_caption"
+
+[sub_resource type="Resource" id="FeedbackCommit"]
+script = ExtResource("5_phase")
+cue_id = &"carousel_component_commit"
+variant_ids = [&"pin_thunk", &"interlock_chime", &"motor_acknowledge"]
+priority = 76
+cooldown_s = 0.15
+audience_radius_m = 12.0
+max_concurrency = 2
+emits_audio = true
+caption_key = &"carousel_component_commit_caption"
+
+[sub_resource type="Resource" id="FeedbackRejection"]
+script = ExtResource("5_phase")
+cue_id = &"carousel_component_rejected"
+variant_ids = [&"blocked_clunk", &"interlock_buzz"]
+priority = 82
+cooldown_s = 0.35
+audience_radius_m = 8.0
+max_concurrency = 2
+emits_audio = true
+caption_key = &"carousel_component_rejected_caption"
+
+[sub_resource type="Resource" id="FeedbackRecovery"]
+script = ExtResource("5_phase")
+cue_id = &"carousel_component_recovery"
+variant_ids = [&"reverse_detent", &"ratchet_recovered"]
+priority = 66
+cooldown_s = 0.25
+audience_radius_m = 10.0
+max_concurrency = 2
+emits_audio = true
+caption_key = &"carousel_component_recovery_caption"
+
+[sub_resource type="Resource" id="FeedbackAftermath"]
+script = ExtResource("5_phase")
+cue_id = &"carousel_component_aftermath"
+variant_ids = [&"state_settled", &"status_lamp_changed"]
+priority = 52
+cooldown_s = 0.2
+audience_radius_m = 12.0
+max_concurrency = 3
+emits_audio = false
+caption_key = &""
+
+[sub_resource type="Resource" id="FeedbackCarousel"]
+script = ExtResource("4_feedback")
+anticipation = SubResource("FeedbackAnticipation")
+progress = SubResource("FeedbackProgress")
+commit = SubResource("FeedbackCommit")
+rejection = SubResource("FeedbackRejection")
+recovery = SubResource("FeedbackRecovery")
+aftermath = SubResource("FeedbackAftermath")
+
+[sub_resource type="Resource" id="ActionScan"]
+script = ExtResource("3_action")
+action_id = &"scan_drive"
+display_name = "Scan drive controller"
+target_component_id = &"drive_diagnostics"
+semantic_effect_id = &"carousel_drive_diagnosed"
+kind = 1
+duration_s = 1.5
+required_tool_id = &"SCANNER"
+feedback = SubResource("FeedbackCarousel")
+
+[sub_resource type="Resource" id="ActionKnock"]
+script = ExtResource("3_action")
+action_id = &"knock_diagnose_drive"
+display_name = "Knock and listen"
+target_component_id = &"drive_diagnostics"
+semantic_effect_id = &"carousel_drive_knocked"
+kind = 3
+duration_s = 0.0
+feedback = SubResource("FeedbackCarousel")
+
+[sub_resource type="Resource" id="ActionDisconnect"]
+script = ExtResource("3_action")
+action_id = &"disconnect_service_power"
+display_name = "Pull service power plug"
+target_component_id = &"service_disconnect"
+semantic_effect_id = &"carousel_service_power_disconnected"
+kind = 0
+duration_s = 0.0
+feedback = SubResource("FeedbackCarousel")
+
+[sub_resource type="Resource" id="ActionJogForward"]
+script = ExtResource("3_action")
+action_id = &"jog_carousel_forward"
+display_name = "Jog one detent forward"
+target_component_id = &"jog_wheel"
+semantic_effect_id = &"carousel_jogged_forward"
+kind = 3
+duration_s = 0.0
+feedback = SubResource("FeedbackCarousel")
+
+[sub_resource type="Resource" id="ActionJogReverse"]
+script = ExtResource("3_action")
+action_id = &"jog_carousel_reverse"
+display_name = "Jog one detent reverse"
+target_component_id = &"jog_wheel"
+semantic_effect_id = &"carousel_jogged_reverse"
+kind = 3
+duration_s = 0.0
+feedback = SubResource("FeedbackCarousel")
+
+[sub_resource type="Resource" id="ActionAlignmentPin"]
+script = ExtResource("3_action")
+action_id = &"try_alignment_pin"
+display_name = "Drop alignment pin"
+target_component_id = &"alignment_pin"
+semantic_effect_id = &"carousel_alignment_locked"
+kind = 0
+duration_s = 0.0
+feedback = SubResource("FeedbackCarousel")
+
+[sub_resource type="Resource" id="ActionOpenHatch"]
+script = ExtResource("3_action")
+action_id = &"open_service_hatch"
+display_name = "Open linked service hatch"
+target_component_id = &"service_hatch"
+semantic_effect_id = &"carousel_service_hatch_opened"
+kind = 0
+duration_s = 0.0
+feedback = SubResource("FeedbackCarousel")
+
+[sub_resource type="Resource" id="ActionRatchetPush"]
+script = ExtResource("3_action")
+action_id = &"ratchet_tension_push"
+display_name = "Push belt ratchet"
+target_component_id = &"belt_ratchet"
+semantic_effect_id = &"carousel_ratchet_stroke"
+alternative_branch_id = &"tension"
+kind = 3
+duration_s = 0.0
+required_tool_id = &"UNIVERSAL_WRENCH"
+feedback = SubResource("FeedbackCarousel")
+
+[sub_resource type="Resource" id="ActionRatchetPull"]
+script = ExtResource("3_action")
+action_id = &"ratchet_tension_pull"
+display_name = "Pull belt ratchet"
+target_component_id = &"belt_ratchet"
+semantic_effect_id = &"carousel_ratchet_stroke"
+alternative_branch_id = &"tension"
+kind = 3
+duration_s = 0.0
+required_tool_id = &"UNIVERSAL_WRENCH"
+feedback = SubResource("FeedbackCarousel")
+
+[sub_resource type="Resource" id="ActionReplace"]
+script = ExtResource("3_action")
+action_id = &"replace_drive_belt"
+display_name = "Feed and install replacement belt"
+target_component_id = &"drive_belt"
+semantic_effect_id = &"carousel_belt_replaced"
+alternative_branch_id = &"replacement"
+kind = 2
+duration_s = 5.0
+required_item_id = &"DRIVE_BELT"
+consume_item_on_commit = true
+feedback = SubResource("FeedbackCarousel")
+
+[sub_resource type="Resource" id="ActionCloseHatch"]
+script = ExtResource("3_action")
+action_id = &"close_service_hatch"
+display_name = "Close linked service hatch"
+target_component_id = &"service_hatch"
+semantic_effect_id = &"carousel_service_hatch_closed"
+kind = 0
+duration_s = 0.0
+feedback = SubResource("FeedbackCarousel")
+
+[sub_resource type="Resource" id="ActionReconnect"]
+script = ExtResource("3_action")
+action_id = &"reconnect_service_power"
+display_name = "Reconnect service power"
+target_component_id = &"service_disconnect"
+semantic_effect_id = &"carousel_service_power_reconnected"
+kind = 0
+duration_s = 0.0
+feedback = SubResource("FeedbackCarousel")
+
+[sub_resource type="Resource" id="ActionTest"]
+script = ExtResource("3_action")
+action_id = &"empty_test"
+display_name = "Start empty safety test"
+target_component_id = &"test_control"
+semantic_effect_id = &"carousel_empty_test_started"
+kind = 0
+duration_s = 0.0
+feedback = SubResource("FeedbackCarousel")
+
+[sub_resource type="Resource" id="ActionGate"]
+script = ExtResource("3_action")
+action_id = &"toggle_entry_gate"
+display_name = "Toggle entry gate"
+target_component_id = &"entry_gate"
+semantic_effect_id = &"carousel_entry_gate_toggled"
+kind = 0
+duration_s = 0.0
+feedback = SubResource("FeedbackCarousel")
+
+[sub_resource type="Resource" id="ActionRestraints"]
+script = ExtResource("3_action")
+action_id = &"toggle_restraints"
+display_name = "Toggle restraint bank"
+target_component_id = &"restraints"
+semantic_effect_id = &"carousel_restraints_toggled"
+kind = 0
+duration_s = 0.0
+feedback = SubResource("FeedbackCarousel")
+
+[sub_resource type="Resource" id="ActionDispatch"]
+script = ExtResource("3_action")
+action_id = &"dispatch_carousel"
+display_name = "Dispatch current riders"
+target_component_id = &"dispatch_control"
+semantic_effect_id = &"carousel_dispatched"
+kind = 0
+duration_s = 0.0
+feedback = SubResource("FeedbackCarousel")
+
+[sub_resource type="Resource" id="ActionProgram"]
+script = ExtResource("3_action")
+action_id = &"select_program"
+display_name = "Select ride program"
+target_component_id = &"ride_program"
+semantic_effect_id = &"carousel_program_selected"
+kind = 0
+duration_s = 0.0
+feedback = SubResource("FeedbackCarousel")
+
+[sub_resource type="Resource" id="ActionEmergency"]
+script = ExtResource("3_action")
+action_id = &"emergency_stop_or_reset"
+display_name = "Emergency stop or acknowledge"
+target_component_id = &"emergency_stop"
+semantic_effect_id = &"carousel_emergency_control_used"
+kind = 0
+duration_s = 0.0
+feedback = SubResource("FeedbackCarousel")
+
+[sub_resource type="Resource" id="StepDiagnose"]
+script = ExtResource("6_step")
+step_id = &"diagnose_drive"
+point_id = &"carousel_diagnostics"
+component_id = &"drive_diagnostics"
+allowed_action_ids = [&"scan_drive", &"knock_diagnose_drive"]
+next_step_ids = [&"isolate_power"]
+
+[sub_resource type="Resource" id="StepDisconnect"]
+script = ExtResource("6_step")
+step_id = &"isolate_power"
+point_id = &"carousel_disconnect"
+component_id = &"service_disconnect"
+allowed_action_ids = [&"disconnect_service_power"]
+required_step_ids = [&"diagnose_drive"]
+next_step_ids = [&"align_platform"]
+
+[sub_resource type="Resource" id="StepJog"]
+script = ExtResource("6_step")
+step_id = &"align_platform"
+point_id = &"carousel_jog_wheel"
+component_id = &"jog_wheel"
+allowed_action_ids = [&"jog_carousel_forward", &"jog_carousel_reverse"]
+required_step_ids = [&"isolate_power"]
+next_step_ids = [&"lock_alignment"]
+parallel_group_id = &"jog_and_catch"
+
+[sub_resource type="Resource" id="StepPin"]
+script = ExtResource("6_step")
+step_id = &"lock_alignment"
+point_id = &"carousel_alignment_pin"
+component_id = &"alignment_pin"
+allowed_action_ids = [&"try_alignment_pin"]
+required_step_ids = [&"isolate_power"]
+next_step_ids = [&"open_hatch"]
+parallel_group_id = &"jog_and_catch"
+
+[sub_resource type="Resource" id="StepOpenHatch"]
+script = ExtResource("6_step")
+step_id = &"open_hatch"
+point_id = &"carousel_hatch"
+component_id = &"service_hatch"
+allowed_action_ids = [&"open_service_hatch"]
+required_step_ids = [&"lock_alignment"]
+next_step_ids = [&"tension_belt", &"replace_belt"]
+
+[sub_resource type="Resource" id="StepTension"]
+script = ExtResource("6_step")
+step_id = &"tension_belt"
+point_id = &"carousel_tensioner"
+component_id = &"belt_ratchet"
+allowed_action_ids = [&"ratchet_tension_push", &"ratchet_tension_pull"]
+required_step_ids = [&"open_hatch"]
+next_step_ids = [&"close_hatch"]
+branch_id = &"tension"
+
+[sub_resource type="Resource" id="StepReplace"]
+script = ExtResource("6_step")
+step_id = &"replace_belt"
+point_id = &"carousel_belt_socket"
+component_id = &"drive_belt"
+allowed_action_ids = [&"replace_drive_belt"]
+required_step_ids = [&"open_hatch"]
+next_step_ids = [&"close_hatch"]
+branch_id = &"replacement"
+
+[sub_resource type="Resource" id="StepCloseHatch"]
+script = ExtResource("6_step")
+step_id = &"close_hatch"
+point_id = &"carousel_hatch"
+component_id = &"service_hatch"
+allowed_action_ids = [&"close_service_hatch"]
+next_step_ids = [&"restore_power"]
+
+[sub_resource type="Resource" id="StepReconnect"]
+script = ExtResource("6_step")
+step_id = &"restore_power"
+point_id = &"carousel_disconnect"
+component_id = &"service_disconnect"
+allowed_action_ids = [&"reconnect_service_power"]
+next_step_ids = [&"empty_test"]
+
+[sub_resource type="Resource" id="StepTest"]
+script = ExtResource("6_step")
+step_id = &"empty_test"
+point_id = &"carousel_test"
+component_id = &"test_control"
+allowed_action_ids = [&"empty_test"]
+next_step_ids = [&"entry_gate"]
+
+[sub_resource type="Resource" id="StepGate"]
+script = ExtResource("6_step")
+step_id = &"entry_gate"
+point_id = &"carousel_entry_gate"
+component_id = &"entry_gate"
+allowed_action_ids = [&"toggle_entry_gate"]
+next_step_ids = [&"restraints"]
+
+[sub_resource type="Resource" id="StepRestraints"]
+script = ExtResource("6_step")
+step_id = &"restraints"
+point_id = &"carousel_restraints"
+component_id = &"restraints"
+allowed_action_ids = [&"toggle_restraints"]
+next_step_ids = [&"dispatch"]
+
+[sub_resource type="Resource" id="StepDispatch"]
+script = ExtResource("6_step")
+step_id = &"dispatch"
+point_id = &"carousel_dispatch"
+component_id = &"dispatch_control"
+allowed_action_ids = [&"dispatch_carousel"]
+
+[sub_resource type="Resource" id="StepProgram"]
+script = ExtResource("6_step")
+step_id = &"ride_program"
+point_id = &"carousel_program"
+component_id = &"ride_program"
+allowed_action_ids = [&"select_program"]
+optional = true
+
+[sub_resource type="Resource" id="StepEmergency"]
+script = ExtResource("6_step")
+step_id = &"emergency_control"
+point_id = &"carousel_emergency_stop"
+component_id = &"emergency_stop"
+allowed_action_ids = [&"emergency_stop_or_reset"]
+optional = true
+
+[sub_resource type="Resource" id="CarouselProcedure"]
+script = ExtResource("2_procedure")
+procedure_id = &"carousel_incident_v3"
+branch_ids = [&"tension", &"replacement"]
+entry_step_ids = [&"diagnose_drive"]
+actions = [SubResource("ActionScan"), SubResource("ActionKnock"), SubResource("ActionDisconnect"), SubResource("ActionJogForward"), SubResource("ActionJogReverse"), SubResource("ActionAlignmentPin"), SubResource("ActionOpenHatch"), SubResource("ActionRatchetPush"), SubResource("ActionRatchetPull"), SubResource("ActionReplace"), SubResource("ActionCloseHatch"), SubResource("ActionReconnect"), SubResource("ActionTest"), SubResource("ActionGate"), SubResource("ActionRestraints"), SubResource("ActionDispatch"), SubResource("ActionProgram"), SubResource("ActionEmergency")]
+steps = [SubResource("StepDiagnose"), SubResource("StepDisconnect"), SubResource("StepJog"), SubResource("StepPin"), SubResource("StepOpenHatch"), SubResource("StepTension"), SubResource("StepReplace"), SubResource("StepCloseHatch"), SubResource("StepReconnect"), SubResource("StepTest"), SubResource("StepGate"), SubResource("StepRestraints"), SubResource("StepDispatch"), SubResource("StepProgram"), SubResource("StepEmergency")]
+
+[resource]
+script = ExtResource("1_maintenance")
+procedure = SubResource("CarouselProcedure")
+faulted_belt_condition = 0.28
+tensioned_belt_condition = 0.62
+replacement_belt_condition = 1.0
+jog_detent_count = 8
+initial_fault_detent = 3
+service_alignment_detent = 0
+pin_miss_extra_detents = 1
+knock_diagnosis_hits_required = 3
+ratchet_strokes_required = 6
+temporary_repair_warning_cycle = 2
+temporary_repair_fault_cycle = 3
+family_program_motion_multiplier = 0.82
+standard_program_motion_multiplier = 1.0
+claim_lease_ticks = 120
+progress_publish_step = 0.1

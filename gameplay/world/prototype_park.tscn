@@ -1,0 +1,191 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="PackedScene" path="res://gameplay/rides/carousel/carousel.tscn" id="1_carousel"]
+[ext_resource type="Script" path="res://gameplay/guests/guest_crowd_simulator.gd" id="2_crowd"]
+[ext_resource type="PackedScene" path="res://gameplay/power/small_generator.tscn" id="3_generator"]
+[ext_resource type="PackedScene" path="res://gameplay/rides/pirate_ship/pirate_ship.tscn" id="4_pirate"]
+[ext_resource type="PackedScene" path="res://gameplay/buildings/drink_kiosk.tscn" id="5_drink"]
+[ext_resource type="PackedScene" path="res://gameplay/buildings/toilet_block.tscn" id="6_toilet"]
+[ext_resource type="PackedScene" path="res://gameplay/buildings/workshop.tscn" id="7_workshop"]
+[ext_resource type="PackedScene" path="res://gameplay/vehicles/utility_cart.tscn" id="8_cart"]
+[ext_resource type="PackedScene" path="res://gameplay/world/park_gate.tscn" id="9_gate"]
+[ext_resource type="PackedScene" path="res://gameplay/staff/staff_member.tscn" id="10_staff"]
+[ext_resource type="Resource" path="res://gameplay/guests/guest_crowd_definition.tres" id="11_crowd_definition"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_grass"]
+albedo_color = Color(0.22, 0.52, 0.25, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_path"]
+albedo_color = Color(0.68, 0.58, 0.43, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_fence"]
+albedo_color = Color(0.15, 0.18, 0.2, 1)
+metallic = 0.55
+roughness = 0.62
+
+[sub_resource type="BoxMesh" id="Mesh_ground"]
+size = Vector3(120, 0.5, 90)
+
+[sub_resource type="BoxShape3D" id="Shape_ground"]
+size = Vector3(120, 0.5, 90)
+
+[sub_resource type="BoxMesh" id="Mesh_path"]
+size = Vector3(6, 0.12, 43)
+
+[sub_resource type="BoxMesh" id="Mesh_cross_path"]
+size = Vector3(58, 0.12, 6)
+
+[sub_resource type="BoxMesh" id="Mesh_fence_long"]
+size = Vector3(120, 2.4, 0.18)
+
+[sub_resource type="BoxMesh" id="Mesh_fence_short"]
+size = Vector3(0.18, 2.4, 90)
+
+[sub_resource type="BoxShape3D" id="Shape_fence_long"]
+size = Vector3(120, 2.4, 0.18)
+
+[sub_resource type="BoxShape3D" id="Shape_fence_short"]
+size = Vector3(0.18, 2.4, 90)
+
+[node name="PrototypePark" type="Node3D"]
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+position = Vector3(0, -0.25, 0)
+mesh = SubResource("Mesh_ground")
+material_override = SubResource("Mat_grass")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+position = Vector3(0, -0.25, 0)
+shape = SubResource("Shape_ground")
+
+[node name="MainPath" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.06, 18.5)
+mesh = SubResource("Mesh_path")
+material_override = SubResource("Mat_path")
+
+[node name="CrossPath" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.065, -10)
+mesh = SubResource("Mesh_cross_path")
+material_override = SubResource("Mat_path")
+
+[node name="NorthFence" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.2, -45)
+
+[node name="Mesh" type="MeshInstance3D" parent="NorthFence"]
+mesh = SubResource("Mesh_fence_long")
+material_override = SubResource("Mat_fence")
+
+[node name="Collision" type="CollisionShape3D" parent="NorthFence"]
+shape = SubResource("Shape_fence_long")
+
+[node name="SouthFence" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.2, 45)
+
+[node name="Mesh" type="MeshInstance3D" parent="SouthFence"]
+mesh = SubResource("Mesh_fence_long")
+material_override = SubResource("Mat_fence")
+
+[node name="Collision" type="CollisionShape3D" parent="SouthFence"]
+shape = SubResource("Shape_fence_long")
+
+[node name="WestFence" type="StaticBody3D" parent="."]
+position = Vector3(-60, 1.2, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestFence"]
+mesh = SubResource("Mesh_fence_short")
+material_override = SubResource("Mat_fence")
+
+[node name="Collision" type="CollisionShape3D" parent="WestFence"]
+shape = SubResource("Shape_fence_short")
+
+[node name="EastFence" type="StaticBody3D" parent="."]
+position = Vector3(60, 1.2, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="EastFence"]
+mesh = SubResource("Mesh_fence_short")
+material_override = SubResource("Mat_fence")
+
+[node name="Collision" type="CollisionShape3D" parent="EastFence"]
+shape = SubResource("Shape_fence_short")
+
+[node name="Carousel" parent="." instance=ExtResource("1_carousel")]
+unique_name_in_owner = true
+position = Vector3(-18, 0, -1)
+power_grid_path = NodePath("../../../MatchSystems/PowerGrid")
+
+[node name="PirateShip" parent="." instance=ExtResource("4_pirate")]
+unique_name_in_owner = true
+position = Vector3(22, 0, -7)
+power_grid_path = NodePath("../../../MatchSystems/PowerGrid")
+
+[node name="DrinkKiosk" parent="." instance=ExtResource("5_drink")]
+position = Vector3(-2, 0, 15)
+power_grid_path = NodePath("../../../MatchSystems/PowerGrid")
+local_player_path = NodePath("../../../../LocalControllers/Player")
+
+[node name="ToiletBlock" parent="." instance=ExtResource("6_toilet")]
+position = Vector3(15, 0, 18)
+rotation_degrees = Vector3(0, 180, 0)
+power_grid_path = NodePath("../../../MatchSystems/PowerGrid")
+local_player_path = NodePath("../../../../LocalControllers/Player")
+
+[node name="Workshop" parent="." instance=ExtResource("7_workshop")]
+position = Vector3(48, 0, 29)
+local_player_path = NodePath("../../../../LocalControllers/Player")
+remote_player_replicator_path = NodePath("../../../../Network/RemotePlayerReplicator")
+power_grid_path = NodePath("../../../MatchSystems/PowerGrid")
+
+[node name="UtilityCart" parent="." instance=ExtResource("8_cart")]
+position = Vector3(40, 0, 27)
+rotation_degrees = Vector3(0, -18, 0)
+
+[node name="EntranceGate" parent="." instance=ExtResource("9_gate")]
+position = Vector3(0, 0, 40)
+
+[node name="ServiceGate" parent="." instance=ExtResource("9_gate")]
+position = Vector3(56, 0, 33)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(0.58, 0.8, 0.58)
+
+[node name="GuestCrowd" type="Node3D" parent="."]
+script = ExtResource("2_crowd")
+definition = ExtResource("11_crowd_definition")
+guest_count = 80
+route = PackedVector3Array(0, 0, 38, 0, 0, 28, 0, 0, 18, 0, 0, 9, 0, 0, -3, -10, 0, 10, -18, 0, 6.5, 10, 0, 10, 22, 0, 10, 22, 0, 1.5, -2, 0, 12, 10, 0, 25, 15, 0, 24.8)
+route_connections = PackedInt32Array(0, 1, 1, 2, 2, 3, 3, 4, 3, 5, 5, 6, 3, 7, 7, 8, 8, 9, 2, 10, 1, 11, 11, 12, 2, 11, 4, 7)
+route_is_loop = false
+phase_manager_path = NodePath("../../../MatchSystems/PhaseManager")
+drink_kiosk_path = NodePath("../DrinkKiosk")
+toilet_block_path = NodePath("../ToiletBlock")
+utility_cart_path = NodePath("../UtilityCart")
+entrance_position = Vector3(0, 0, 38)
+exit_position = Vector3(0, 0, 41)
+carousel_visit_position = Vector3(-18, 0, 6.5)
+pirate_ship_visit_position = Vector3(22, 0, 1.5)
+
+[node name="SmallGenerator" parent="." instance=ExtResource("3_generator")]
+position = Vector3(45, 0, 38)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="RideOperator" parent="." instance=ExtResource("10_staff")]
+role = 0
+skill = 2
+route = PackedVector3Array(33.5, 0, -12)
+assignment_path = NodePath("../PirateShip")
+
+[node name="Vendor" parent="." instance=ExtResource("10_staff")]
+role = 1
+skill = 2
+route = PackedVector3Array(-1, 0, 12)
+assignment_path = NodePath("../DrinkKiosk")
+
+[node name="Cleaner" parent="." instance=ExtResource("10_staff")]
+role = 2
+skill = 1
+speed_modifier = 0.9
+route = PackedVector3Array(0, 0, 30, 0, 0, 5, 15, 0, 12, 15, 0, 22, -3, 0, 22, -3, 0, 10)
+assignment_path = NodePath("../ToiletBlock")

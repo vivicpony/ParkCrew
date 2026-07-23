@@ -1,0 +1,69 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://gameplay/rides/ride_state_machine.gd" id="1_ride"]
+[ext_resource type="Resource" path="res://gameplay/rides/pirate_ship/pirate_ship_definition.tres" id="2_definition"]
+[ext_resource type="PackedScene" path="res://art/generated/vertical_slice/pirate_ship.glb" id="3_visual"]
+[ext_resource type="Script" path="res://gameplay/rides/ride_control_panel.gd" id="4_panel"]
+[ext_resource type="Script" path="res://gameplay/rides/ride_passenger_station.gd" id="5_passenger"]
+
+[sub_resource type="BoxShape3D" id="Shape_base"]
+size = Vector3(18, 0.7, 12)
+
+[sub_resource type="BoxShape3D" id="Shape_panel"]
+size = Vector3(1.2, 1.5, 1.0)
+
+[sub_resource type="BoxMesh" id="Mesh_panel"]
+size = Vector3(0.8, 1.2, 0.5)
+
+[node name="PirateShip" type="Node3D"]
+script = ExtResource("1_ride")
+definition = ExtResource("2_definition")
+starts_with_fault = false
+prototype_time_scale = 1.0
+rotating_assembly_path = NodePath("Visual/SwingAssembly")
+motion_mode = 1
+motion_speed = 1.15
+swing_amplitude_degrees = 52.0
+
+[node name="Visual" parent="." instance=ExtResource("3_visual")]
+
+[node name="BaseBody" type="StaticBody3D" parent="."]
+
+[node name="Collision" type="CollisionShape3D" parent="BaseBody"]
+position = Vector3(0, 0.35, 0)
+shape = SubResource("Shape_base")
+
+[node name="ControlPanel" type="Area3D" parent="."]
+position = Vector3(13, 0.75, -5)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_panel")
+ride_path = NodePath("..")
+
+[node name="Mesh" type="MeshInstance3D" parent="ControlPanel"]
+mesh = SubResource("Mesh_panel")
+
+[node name="Collision" type="CollisionShape3D" parent="ControlPanel"]
+shape = SubResource("Shape_panel")
+
+[node name="PassengerStation" type="Area3D" parent="."]
+position = Vector3(-13, 0.75, -5)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("5_passenger")
+ride_path = NodePath("..")
+motion_anchor_path = NodePath("../Visual/SwingAssembly")
+exit_marker_path = NodePath("../PassengerExit")
+seat_offset = Vector3(-1.4, -2.2, 0)
+seat_yaw_degrees = 90.0
+player_seat_spacing_m = 2.8
+
+[node name="Mesh" type="MeshInstance3D" parent="PassengerStation"]
+mesh = SubResource("Mesh_panel")
+
+[node name="Collision" type="CollisionShape3D" parent="PassengerStation"]
+shape = SubResource("Shape_panel")
+
+[node name="PassengerExit" type="Node3D" parent="."]
+position = Vector3(-14, 0, -3)
+rotation_degrees = Vector3(0, -90, 0)

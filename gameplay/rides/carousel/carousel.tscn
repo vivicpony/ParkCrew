@@ -1,0 +1,1605 @@
+[gd_scene load_steps=43 format=3]
+
+[ext_resource type="Script" path="res://gameplay/rides/ride_state_machine.gd" id="1_ride"]
+[ext_resource type="Resource" path="res://gameplay/rides/carousel/carousel_definition.tres" id="2_definition"]
+[ext_resource type="Script" path="res://gameplay/rides/ride_passenger_station.gd" id="3_passenger"]
+[ext_resource type="Script" path="res://gameplay/rides/carousel/carousel_maintenance_controller.gd" id="4_controller"]
+[ext_resource type="Resource" path="res://gameplay/rides/carousel/data/carousel_maintenance_definition.tres" id="5_maintenance"]
+[ext_resource type="Script" path="res://gameplay/rides/carousel/carousel_interaction_point.gd" id="6_point"]
+[ext_resource type="Script" path="res://gameplay/interactions/spatial/interaction_lifecycle.gd" id="7_lifecycle"]
+[ext_resource type="Script" path="res://gameplay/rides/carousel/carousel_presentation_controller.gd" id="8_presentation"]
+
+[sub_resource type="StandardMaterial3D" id="MatRed"]
+albedo_color = Color(0.78, 0.08, 0.12, 1)
+roughness = 0.58
+
+[sub_resource type="StandardMaterial3D" id="MatGold"]
+albedo_color = Color(1, 0.62, 0.05, 1)
+metallic = 0.22
+roughness = 0.38
+
+[sub_resource type="StandardMaterial3D" id="MatBlue"]
+albedo_color = Color(0.04, 0.4, 0.78, 1)
+roughness = 0.54
+
+[sub_resource type="StandardMaterial3D" id="MatTeal"]
+albedo_color = Color(0.02, 0.68, 0.65, 1)
+roughness = 0.48
+
+[sub_resource type="StandardMaterial3D" id="MatSteel"]
+albedo_color = Color(0.23, 0.28, 0.32, 1)
+metallic = 0.55
+roughness = 0.38
+
+[sub_resource type="StandardMaterial3D" id="MatDark"]
+albedo_color = Color(0.035, 0.045, 0.055, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="MatWhite"]
+albedo_color = Color(0.88, 0.91, 0.93, 1)
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="MatGreen"]
+albedo_color = Color(0.06, 0.88, 0.3, 1)
+emission_enabled = true
+emission = Color(0.02, 0.45, 0.1, 1)
+emission_energy_multiplier = 1.8
+
+[sub_resource type="StandardMaterial3D" id="MatAmber"]
+albedo_color = Color(1, 0.52, 0.02, 1)
+emission_enabled = true
+emission = Color(0.55, 0.2, 0.01, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="StandardMaterial3D" id="MatQueue"]
+albedo_color = Color(0.19, 0.28, 0.34, 1)
+metallic = 0.25
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="MeshBase"]
+top_radius = 5.0
+bottom_radius = 5.2
+height = 0.7
+radial_segments = 32
+
+[sub_resource type="CylinderShape3D" id="ShapeBase"]
+radius = 5.2
+height = 0.7
+
+[sub_resource type="CylinderMesh" id="MeshPole"]
+top_radius = 0.35
+bottom_radius = 0.45
+height = 5.8
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="MeshRoof"]
+top_radius = 0.4
+bottom_radius = 5.5
+height = 1.6
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="MeshRing"]
+top_radius = 4.65
+bottom_radius = 4.75
+height = 0.16
+radial_segments = 32
+
+[sub_resource type="BoxMesh" id="MeshArm"]
+size = Vector3(4.65, 0.14, 0.14)
+
+[sub_resource type="BoxMesh" id="MeshSeatBody"]
+size = Vector3(0.64, 0.46, 0.56)
+
+[sub_resource type="BoxMesh" id="MeshSeatBack"]
+size = Vector3(0.64, 0.72, 0.16)
+
+[sub_resource type="BoxMesh" id="MeshRestraint"]
+size = Vector3(0.72, 0.12, 0.12)
+
+[sub_resource type="BoxMesh" id="MeshCabinet"]
+size = Vector3(0.9, 1.35, 1.8)
+
+[sub_resource type="BoxShape3D" id="ShapeCabinet"]
+size = Vector3(0.95, 1.4, 1.85)
+
+[sub_resource type="BoxMesh" id="MeshServiceHousing"]
+size = Vector3(1.2, 0.42, 3.8)
+
+[sub_resource type="BoxShape3D" id="ShapeServiceHousing"]
+size = Vector3(1.25, 0.45, 3.85)
+
+[sub_resource type="BoxMesh" id="MeshHatch"]
+size = Vector3(0.18, 1.45, 2.15)
+
+[sub_resource type="BoxMesh" id="MeshBelt"]
+size = Vector3(0.14, 0.82, 1.42)
+
+[sub_resource type="BoxMesh" id="MeshPoint"]
+size = Vector3(0.58, 0.58, 0.34)
+
+[sub_resource type="BoxMesh" id="MeshLever"]
+size = Vector3(0.16, 0.72, 0.16)
+
+[sub_resource type="BoxShape3D" id="ShapePoint"]
+size = Vector3(0.9, 1.05, 0.8)
+
+[sub_resource type="CylinderMesh" id="MeshEmergency"]
+top_radius = 0.26
+bottom_radius = 0.26
+height = 0.24
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="MeshWheel"]
+top_radius = 0.52
+bottom_radius = 0.52
+height = 0.16
+radial_segments = 20
+
+[sub_resource type="CylinderMesh" id="MeshPulley"]
+top_radius = 0.36
+bottom_radius = 0.36
+height = 0.18
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="MeshPin"]
+top_radius = 0.11
+bottom_radius = 0.11
+height = 0.7
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="MeshGauge"]
+size = Vector3(0.12, 0.85, 0.18)
+
+[sub_resource type="BoxMesh" id="MeshFork"]
+size = Vector3(0.16, 0.72, 0.16)
+
+[sub_resource type="BoxMesh" id="MeshTag"]
+size = Vector3(0.18, 0.72, 0.54)
+
+[sub_resource type="BoxMesh" id="MeshGate"]
+size = Vector3(2.0, 1.15, 0.16)
+
+[sub_resource type="BoxMesh" id="MeshRail"]
+size = Vector3(6.8, 0.12, 0.12)
+
+[sub_resource type="BoxMesh" id="MeshRailPost"]
+size = Vector3(0.12, 1.35, 0.12)
+
+[sub_resource type="BoxMesh" id="MeshQueueFloor"]
+size = Vector3(6.8, 0.06, 6.3)
+
+[sub_resource type="BoxMesh" id="MeshUpgradeGate"]
+size = Vector3(0.18, 0.8, 2.5)
+
+[sub_resource type="BoxMesh" id="MeshCanopyRoof"]
+size = Vector3(5.2, 0.22, 4.2)
+
+[sub_resource type="BoxMesh" id="MeshCanopyPost"]
+size = Vector3(0.18, 3, 0.18)
+
+[node name="Carousel" type="Node3D"]
+script = ExtResource("1_ride")
+definition = ExtResource("2_definition")
+starts_with_fault = true
+prototype_time_scale = 1.0
+rotating_assembly_path = NodePath("RotatingAssembly")
+queue_sockets_path = NodePath("QueueSockets")
+seat_sockets_path = NodePath("RotatingAssembly/SeatSockets")
+state_extension_path = NodePath("MaintenanceController")
+automatic_operation_enabled = false
+
+[node name="BaseBody" type="StaticBody3D" parent="."]
+
+[node name="Base" type="MeshInstance3D" parent="BaseBody"]
+position = Vector3(0, 0.35, 0)
+mesh = SubResource("MeshBase")
+material_override = SubResource("MatRed")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BaseBody"]
+position = Vector3(0, 0.35, 0)
+shape = SubResource("ShapeBase")
+
+[node name="RotatingAssembly" type="Node3D" parent="."]
+
+[node name="Pole" type="MeshInstance3D" parent="RotatingAssembly"]
+position = Vector3(0, 3.25, 0)
+mesh = SubResource("MeshPole")
+material_override = SubResource("MatGold")
+
+[node name="Roof" type="MeshInstance3D" parent="RotatingAssembly"]
+position = Vector3(0, 5.65, 0)
+mesh = SubResource("MeshRoof")
+material_override = SubResource("MatRed")
+
+[node name="SeatRing" type="MeshInstance3D" parent="RotatingAssembly"]
+position = Vector3(0, 1.15, 0)
+mesh = SubResource("MeshRing")
+material_override = SubResource("MatGold")
+
+[node name="ArmA" type="MeshInstance3D" parent="RotatingAssembly"]
+position = Vector3(2.25, 1.18, 0)
+mesh = SubResource("MeshArm")
+material_override = SubResource("MatGold")
+
+[node name="ArmB" type="MeshInstance3D" parent="RotatingAssembly"]
+position = Vector3(-2.25, 1.18, 0)
+mesh = SubResource("MeshArm")
+material_override = SubResource("MatGold")
+
+[node name="ArmC" type="MeshInstance3D" parent="RotatingAssembly"]
+position = Vector3(0, 1.18, 2.25)
+rotation = Vector3(0, 1.5708, 0)
+mesh = SubResource("MeshArm")
+material_override = SubResource("MatGold")
+
+[node name="ArmD" type="MeshInstance3D" parent="RotatingAssembly"]
+position = Vector3(0, 1.18, -2.25)
+rotation = Vector3(0, 1.5708, 0)
+mesh = SubResource("MeshArm")
+material_override = SubResource("MatGold")
+
+[node name="FaultTagAnchor" type="Node3D" parent="RotatingAssembly"]
+position = Vector3(4.72, 1.5, 0)
+
+[node name="Tag" type="MeshInstance3D" parent="RotatingAssembly/FaultTagAnchor"]
+position = Vector3(0, 0.34, 0)
+mesh = SubResource("MeshTag")
+material_override = SubResource("MatAmber")
+
+[node name="TagStripe" type="MeshInstance3D" parent="RotatingAssembly/FaultTagAnchor"]
+position = Vector3(0.11, 0.34, 0)
+scale = Vector3(0.45, 0.34, 0.72)
+mesh = SubResource("MeshTag")
+material_override = SubResource("MatDark")
+
+[node name="SeatSockets" type="Node3D" parent="RotatingAssembly"]
+
+[node name="Seat00" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(4, 1.15, 0)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat00"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatBlue")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat00"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatBlue")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat00"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="Seat01" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(3.864, 1.15, 1.035)
+rotation_degrees = Vector3(0, -105, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat01"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatTeal")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat01"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatTeal")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat01"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="Seat02" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(3.464, 1.15, 2)
+rotation_degrees = Vector3(0, -120, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat02"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatBlue")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat02"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatBlue")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat02"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="Seat03" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(2.828, 1.15, 2.828)
+rotation_degrees = Vector3(0, -135, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat03"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatTeal")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat03"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatTeal")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat03"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="Seat04" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(2, 1.15, 3.464)
+rotation_degrees = Vector3(0, -150, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat04"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatBlue")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat04"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatBlue")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat04"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="Seat05" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(1.035, 1.15, 3.864)
+rotation_degrees = Vector3(0, -165, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat05"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatTeal")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat05"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatTeal")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat05"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="Seat06" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(0, 1.15, 4)
+rotation_degrees = Vector3(0, -180, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat06"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatBlue")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat06"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatBlue")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat06"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="Seat07" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(-1.035, 1.15, 3.864)
+rotation_degrees = Vector3(0, -195, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat07"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatTeal")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat07"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatTeal")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat07"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="Seat08" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(-2, 1.15, 3.464)
+rotation_degrees = Vector3(0, -210, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat08"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatBlue")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat08"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatBlue")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat08"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="Seat09" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(-2.828, 1.15, 2.828)
+rotation_degrees = Vector3(0, -225, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat09"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatTeal")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat09"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatTeal")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat09"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="Seat10" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(-3.464, 1.15, 2)
+rotation_degrees = Vector3(0, -240, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat10"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatBlue")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat10"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatBlue")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat10"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="Seat11" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(-3.864, 1.15, 1.035)
+rotation_degrees = Vector3(0, -255, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat11"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatTeal")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat11"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatTeal")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat11"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="Seat12" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(-4, 1.15, 0)
+rotation_degrees = Vector3(0, -270, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat12"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatBlue")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat12"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatBlue")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat12"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="Seat13" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(-3.864, 1.15, -1.035)
+rotation_degrees = Vector3(0, -285, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat13"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatTeal")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat13"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatTeal")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat13"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="Seat14" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(-3.464, 1.15, -2)
+rotation_degrees = Vector3(0, -300, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat14"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatBlue")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat14"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatBlue")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat14"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="Seat15" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(-2.828, 1.15, -2.828)
+rotation_degrees = Vector3(0, -315, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat15"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatTeal")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat15"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatTeal")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat15"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="Seat16" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(-2, 1.15, -3.464)
+rotation_degrees = Vector3(0, -330, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat16"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatBlue")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat16"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatBlue")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat16"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="Seat17" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(-1.035, 1.15, -3.864)
+rotation_degrees = Vector3(0, -345, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat17"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatTeal")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat17"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatTeal")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat17"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="Seat18" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(0, 1.15, -4)
+rotation_degrees = Vector3(0, -360, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat18"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatBlue")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat18"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatBlue")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat18"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="Seat19" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(1.035, 1.15, -3.864)
+rotation_degrees = Vector3(0, -375, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat19"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatTeal")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat19"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatTeal")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat19"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="Seat20" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(2, 1.15, -3.464)
+rotation_degrees = Vector3(0, -390, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat20"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatBlue")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat20"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatBlue")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat20"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="Seat21" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(2.828, 1.15, -2.828)
+rotation_degrees = Vector3(0, -405, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat21"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatTeal")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat21"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatTeal")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat21"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="Seat22" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(3.464, 1.15, -2)
+rotation_degrees = Vector3(0, -420, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat22"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatBlue")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat22"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatBlue")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat22"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="Seat23" type="Marker3D" parent="RotatingAssembly/SeatSockets"]
+position = Vector3(3.864, 1.15, -1.035)
+rotation_degrees = Vector3(0, -435, 0)
+
+[node name="SeatBody" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat23"]
+position = Vector3(0, -0.34, 0.22)
+mesh = SubResource("MeshSeatBody")
+material_override = SubResource("MatTeal")
+
+[node name="SeatBack" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat23"]
+position = Vector3(0, -0.02, 0.46)
+mesh = SubResource("MeshSeatBack")
+material_override = SubResource("MatTeal")
+
+[node name="Restraint" type="MeshInstance3D" parent="RotatingAssembly/SeatSockets/Seat23"]
+position = Vector3(0, 0.28, -0.1)
+mesh = SubResource("MeshRestraint")
+material_override = SubResource("MatGold")
+
+[node name="MaintenanceVisuals" type="Node3D" parent="."]
+
+[node name="OperatorPodiumBody" type="StaticBody3D" parent="MaintenanceVisuals"]
+position = Vector3(-7.35, 0.7, 6.15)
+
+[node name="Podium" type="MeshInstance3D" parent="MaintenanceVisuals/OperatorPodiumBody"]
+mesh = SubResource("MeshCabinet")
+material_override = SubResource("MatDark")
+
+[node name="Collision" type="CollisionShape3D" parent="MaintenanceVisuals/OperatorPodiumBody"]
+shape = SubResource("ShapeCabinet")
+
+[node name="PodiumLabel" type="Label3D" parent="MaintenanceVisuals"]
+position = Vector3(-7.82, 1.55, 6.15)
+rotation_degrees = Vector3(0, -90, 0)
+text = "RIDE CONTROL"
+font_size = 25
+outline_size = 7
+
+[node name="ServicePlinthBody" type="StaticBody3D" parent="MaintenanceVisuals"]
+position = Vector3(5.78, 0.21, 0)
+
+[node name="Plinth" type="MeshInstance3D" parent="MaintenanceVisuals/ServicePlinthBody"]
+mesh = SubResource("MeshServiceHousing")
+material_override = SubResource("MatSteel")
+
+[node name="Collision" type="CollisionShape3D" parent="MaintenanceVisuals/ServicePlinthBody"]
+shape = SubResource("ShapeServiceHousing")
+
+[node name="ServiceHatch" type="Node3D" parent="MaintenanceVisuals"]
+position = Vector3(5.72, 1.08, 0)
+
+[node name="HatchMesh" type="MeshInstance3D" parent="MaintenanceVisuals/ServiceHatch"]
+mesh = SubResource("MeshHatch")
+material_override = SubResource("MatBlue")
+
+[node name="DriveBelt" type="Node3D" parent="MaintenanceVisuals"]
+position = Vector3(5.52, 1.08, 0)
+
+[node name="BeltMesh" type="MeshInstance3D" parent="MaintenanceVisuals/DriveBelt"]
+mesh = SubResource("MeshBelt")
+material_override = SubResource("MatDark")
+
+[node name="UpperPulley" type="MeshInstance3D" parent="MaintenanceVisuals/DriveBelt"]
+position = Vector3(0.12, 0.38, 0)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("MeshPulley")
+material_override = SubResource("MatGold")
+
+[node name="LowerPulley" type="MeshInstance3D" parent="MaintenanceVisuals/DriveBelt"]
+position = Vector3(0.12, -0.38, 0)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("MeshPulley")
+material_override = SubResource("MatGold")
+
+[node name="ServiceDisconnect" type="Node3D" parent="MaintenanceVisuals"]
+position = Vector3(6.3, 1.05, -1.62)
+
+[node name="Handle" type="MeshInstance3D" parent="MaintenanceVisuals/ServiceDisconnect"]
+rotation_degrees = Vector3(0, 0, -25)
+mesh = SubResource("MeshLever")
+material_override = SubResource("MatAmber")
+
+[node name="LeftLatch" type="Node3D" parent="MaintenanceVisuals"]
+position = Vector3(5.94, 1.38, -0.78)
+
+[node name="LatchMesh" type="MeshInstance3D" parent="MaintenanceVisuals/LeftLatch"]
+mesh = SubResource("MeshLever")
+material_override = SubResource("MatGold")
+
+[node name="RightLatch" type="Node3D" parent="MaintenanceVisuals"]
+position = Vector3(5.94, 1.38, 0.78)
+
+[node name="LatchMesh" type="MeshInstance3D" parent="MaintenanceVisuals/RightLatch"]
+mesh = SubResource("MeshLever")
+material_override = SubResource("MatGold")
+
+[node name="HatchCrossbar" type="Node3D" parent="MaintenanceVisuals"]
+position = Vector3(5.98, 1.38, 0)
+
+[node name="Bar" type="MeshInstance3D" parent="MaintenanceVisuals/HatchCrossbar"]
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(0.72, 2.2, 0.72)
+mesh = SubResource("MeshLever")
+material_override = SubResource("MatGold")
+
+[node name="JogWheel" type="Node3D" parent="MaintenanceVisuals"]
+position = Vector3(6.24, 1.12, 1.52)
+
+[node name="Wheel" type="MeshInstance3D" parent="MaintenanceVisuals/JogWheel"]
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("MeshWheel")
+material_override = SubResource("MatTeal")
+
+[node name="Hub" type="MeshInstance3D" parent="MaintenanceVisuals/JogWheel"]
+rotation_degrees = Vector3(0, 0, 90)
+scale = Vector3(0.54, 0.54, 0.54)
+mesh = SubResource("MeshEmergency")
+material_override = SubResource("MatGold")
+
+[node name="SpokeA" type="MeshInstance3D" parent="MaintenanceVisuals/JogWheel"]
+rotation_degrees = Vector3(0, 0, 45)
+scale = Vector3(0.7, 1.25, 0.7)
+mesh = SubResource("MeshLever")
+material_override = SubResource("MatWhite")
+
+[node name="SpokeB" type="MeshInstance3D" parent="MaintenanceVisuals/JogWheel"]
+rotation_degrees = Vector3(0, 0, -45)
+scale = Vector3(0.7, 1.25, 0.7)
+mesh = SubResource("MeshLever")
+material_override = SubResource("MatWhite")
+
+[node name="AlignmentPin" type="Node3D" parent="MaintenanceVisuals"]
+position = Vector3(6.18, 1.68, 0.72)
+
+[node name="Pin" type="MeshInstance3D" parent="MaintenanceVisuals/AlignmentPin"]
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("MeshPin")
+material_override = SubResource("MatAmber")
+
+[node name="Grip" type="MeshInstance3D" parent="MaintenanceVisuals/AlignmentPin"]
+position = Vector3(0.36, 0, 0)
+rotation_degrees = Vector3(0, 0, 90)
+scale = Vector3(0.68, 0.68, 0.68)
+mesh = SubResource("MeshEmergency")
+material_override = SubResource("MatDark")
+
+[node name="BeltRatchet" type="Node3D" parent="MaintenanceVisuals"]
+position = Vector3(6.18, 0.72, 0.62)
+
+[node name="Pivot" type="MeshInstance3D" parent="MaintenanceVisuals/BeltRatchet"]
+rotation_degrees = Vector3(0, 0, 90)
+scale = Vector3(0.58, 0.58, 0.58)
+mesh = SubResource("MeshEmergency")
+material_override = SubResource("MatSteel")
+
+[node name="Handle" type="MeshInstance3D" parent="MaintenanceVisuals/BeltRatchet"]
+position = Vector3(0, 0.38, 0)
+mesh = SubResource("MeshLever")
+material_override = SubResource("MatGold")
+
+[node name="ReplacementBeltFeed" type="Node3D" parent="MaintenanceVisuals"]
+position = Vector3(6.16, 0.68, -0.78)
+
+[node name="SpareCoil" type="MeshInstance3D" parent="MaintenanceVisuals/ReplacementBeltFeed"]
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("MeshWheel")
+material_override = SubResource("MatBlue")
+
+[node name="FeedTongue" type="MeshInstance3D" parent="MaintenanceVisuals/ReplacementBeltFeed"]
+position = Vector3(0, 0.48, 0)
+scale = Vector3(0.72, 0.8, 0.72)
+mesh = SubResource("MeshLever")
+material_override = SubResource("MatWhite")
+
+[node name="DiagnosticHousing" type="Node3D" parent="MaintenanceVisuals"]
+position = Vector3(6.18, 1.75, -1.22)
+
+[node name="Target" type="MeshInstance3D" parent="MaintenanceVisuals/DiagnosticHousing"]
+scale = Vector3(0.75, 0.75, 0.75)
+mesh = SubResource("MeshPoint")
+material_override = SubResource("MatTeal")
+
+[node name="ListeningCup" type="MeshInstance3D" parent="MaintenanceVisuals/DiagnosticHousing"]
+position = Vector3(0.34, 0, 0)
+rotation_degrees = Vector3(0, 0, 90)
+scale = Vector3(0.65, 0.65, 0.65)
+mesh = SubResource("MeshEmergency")
+material_override = SubResource("MatSteel")
+
+[node name="EmptyTestLever" type="Node3D" parent="MaintenanceVisuals"]
+position = Vector3(6.18, 1.82, -0.25)
+
+[node name="Lever" type="MeshInstance3D" parent="MaintenanceVisuals/EmptyTestLever"]
+rotation_degrees = Vector3(0, 0, -28)
+mesh = SubResource("MeshLever")
+material_override = SubResource("MatAmber")
+
+[node name="AlignmentGauge" type="Node3D" parent="MaintenanceVisuals"]
+position = Vector3(6.02, 2.12, 0.88)
+
+[node name="Track" type="MeshInstance3D" parent="MaintenanceVisuals/AlignmentGauge"]
+rotation_degrees = Vector3(0, 0, 90)
+scale = Vector3(1.0, 1.25, 1.0)
+mesh = SubResource("MeshWheel")
+material_override = SubResource("MatDark")
+
+[node name="Needle" type="MeshInstance3D" parent="MaintenanceVisuals/AlignmentGauge"]
+position = Vector3(0.12, 0, 0)
+mesh = SubResource("MeshGauge")
+material_override = SubResource("MatWhite")
+
+[node name="ServiceFork" type="Node3D" parent="MaintenanceVisuals"]
+position = Vector3(5.22, 1.48, 0)
+
+[node name="UpperProng" type="MeshInstance3D" parent="MaintenanceVisuals/ServiceFork"]
+position = Vector3(0, 0, -0.28)
+mesh = SubResource("MeshFork")
+material_override = SubResource("MatTeal")
+
+[node name="LowerProng" type="MeshInstance3D" parent="MaintenanceVisuals/ServiceFork"]
+position = Vector3(0, 0, 0.28)
+mesh = SubResource("MeshFork")
+material_override = SubResource("MatTeal")
+
+[node name="Back" type="MeshInstance3D" parent="MaintenanceVisuals/ServiceFork"]
+position = Vector3(0, -0.32, 0)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 0.95, 1)
+mesh = SubResource("MeshFork")
+material_override = SubResource("MatSteel")
+
+[node name="EntryGate" type="Node3D" parent="MaintenanceVisuals"]
+position = Vector3(-5.7, 0.9, 6.15)
+
+[node name="GateMesh" type="MeshInstance3D" parent="MaintenanceVisuals/EntryGate"]
+mesh = SubResource("MeshGate")
+material_override = SubResource("MatGold")
+
+[node name="RestraintBank" type="Node3D" parent="MaintenanceVisuals"]
+position = Vector3(-3.65, 0.95, 6.18)
+
+[node name="Lever" type="MeshInstance3D" parent="MaintenanceVisuals/RestraintBank"]
+rotation_degrees = Vector3(0, 0, 28)
+mesh = SubResource("MeshLever")
+material_override = SubResource("MatBlue")
+
+[node name="StatusLights" type="Node3D" parent="MaintenanceVisuals"]
+
+[node name="PowerLight" type="MeshInstance3D" parent="MaintenanceVisuals/StatusLights"]
+position = Vector3(6.08, 2.25, -0.62)
+scale = Vector3(0.28, 0.28, 0.28)
+mesh = SubResource("MeshPoint")
+material_override = SubResource("MatAmber")
+
+[node name="InterlockLight" type="MeshInstance3D" parent="MaintenanceVisuals/StatusLights"]
+position = Vector3(6.08, 2.25, 0.62)
+scale = Vector3(0.28, 0.28, 0.28)
+mesh = SubResource("MeshPoint")
+material_override = SubResource("MatGreen")
+
+[node name="HatchLight" type="MeshInstance3D" parent="MaintenanceVisuals/StatusLights"]
+position = Vector3(6.08, 2.25, -0.38)
+scale = Vector3(0.22, 0.22, 0.22)
+mesh = SubResource("MeshPoint")
+material_override = SubResource("MatAmber")
+
+[node name="DriveLight" type="MeshInstance3D" parent="MaintenanceVisuals/StatusLights"]
+position = Vector3(6.08, 2.25, -0.13)
+scale = Vector3(0.22, 0.22, 0.22)
+mesh = SubResource("MeshPoint")
+material_override = SubResource("MatAmber")
+
+[node name="TestLight" type="MeshInstance3D" parent="MaintenanceVisuals/StatusLights"]
+position = Vector3(6.08, 2.25, 0.13)
+scale = Vector3(0.22, 0.22, 0.22)
+mesh = SubResource("MeshPoint")
+material_override = SubResource("MatAmber")
+
+[node name="GateLight" type="MeshInstance3D" parent="MaintenanceVisuals/StatusLights"]
+position = Vector3(6.08, 2.25, 0.38)
+scale = Vector3(0.22, 0.22, 0.22)
+mesh = SubResource("MeshPoint")
+material_override = SubResource("MatAmber")
+
+[node name="RestraintLight" type="MeshInstance3D" parent="MaintenanceVisuals/StatusLights"]
+position = Vector3(6.08, 2.25, 0.62)
+scale = Vector3(0.22, 0.22, 0.22)
+mesh = SubResource("MeshPoint")
+material_override = SubResource("MatAmber")
+
+[node name="FaultBeacon" type="MeshInstance3D" parent="MaintenanceVisuals"]
+position = Vector3(5.72, 2.5, -1.72)
+scale = Vector3(0.52, 0.42, 0.52)
+mesh = SubResource("MeshEmergency")
+material_override = SubResource("MatRed")
+
+[node name="ProgressIndicator" type="MeshInstance3D" parent="MaintenanceVisuals"]
+position = Vector3(6.18, 2.55, 0)
+scale = Vector3(1.05, 0.12, 0.12)
+mesh = SubResource("MeshPoint")
+material_override = SubResource("MatTeal")
+
+[node name="CaptionLabel" type="Label3D" parent="MaintenanceVisuals"]
+position = Vector3(5.92, 2.95, 0)
+rotation_degrees = Vector3(0, 90, 0)
+text = "DRIVE SERVICE"
+font_size = 28
+outline_size = 8
+
+[node name="CuePlayer" type="AudioStreamPlayer3D" parent="MaintenanceVisuals"]
+position = Vector3(5.72, 1.2, 0)
+unit_size = 4.0
+max_distance = 22.0
+
+[node name="ServiceLabel" type="Label3D" parent="MaintenanceVisuals"]
+position = Vector3(6.4, 0.38, 0)
+rotation_degrees = Vector3(0, 90, 0)
+text = "DRIVE SERVICE"
+font_size = 22
+outline_size = 6
+
+[node name="MaintenanceController" type="Node3D" parent="."]
+script = ExtResource("4_controller")
+definition = ExtResource("5_maintenance")
+ride_path = NodePath("..")
+interaction_points_path = NodePath("InteractionPoints")
+
+[node name="InteractionLifecycle" type="Node" parent="MaintenanceController"]
+unique_name_in_owner = true
+script = ExtResource("7_lifecycle")
+
+[node name="InteractionPoints" type="Node3D" parent="MaintenanceController"]
+
+[node name="DiagnosticHousing" type="Area3D" parent="MaintenanceController/InteractionPoints"]
+position = Vector3(6.18, 1.75, -1.22)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_point")
+point_id = &"carousel_diagnostics"
+component_id = &"drive_diagnostics"
+supported_action_ids = [&"scan_drive", &"knock_diagnose_drive"]
+interaction_range_m = 2.4
+tool_primary_action_id = &"scan_drive"
+tool_secondary_action_id = &"knock_diagnose_drive"
+controller_path = NodePath("../..")
+
+[node name="Collision" type="CollisionShape3D" parent="MaintenanceController/InteractionPoints/DiagnosticHousing"]
+scale = Vector3(0.62, 0.62, 0.62)
+shape = SubResource("ShapePoint")
+
+[node name="ServiceDisconnect" type="Area3D" parent="MaintenanceController/InteractionPoints"]
+position = Vector3(6.3, 1.05, -1.62)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_point")
+point_id = &"carousel_disconnect"
+component_id = &"service_disconnect"
+supported_action_ids = [&"disconnect_service_power", &"reconnect_service_power"]
+interaction_range_m = 2.4
+action_id = &"disconnect_service_power"
+interact_action_candidates = [&"reconnect_service_power"]
+controller_path = NodePath("../..")
+
+[node name="Collision" type="CollisionShape3D" parent="MaintenanceController/InteractionPoints/ServiceDisconnect"]
+scale = Vector3(0.65, 0.8, 0.65)
+shape = SubResource("ShapePoint")
+
+[node name="JogWheel" type="Area3D" parent="MaintenanceController/InteractionPoints"]
+position = Vector3(6.24, 1.12, 1.52)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_point")
+point_id = &"carousel_jog_wheel"
+component_id = &"jog_wheel"
+supported_action_ids = [&"jog_carousel_forward", &"jog_carousel_reverse"]
+interaction_range_m = 2.4
+tool_primary_action_id = &"jog_carousel_forward"
+tool_secondary_action_id = &"jog_carousel_reverse"
+controller_path = NodePath("../..")
+
+[node name="Collision" type="CollisionShape3D" parent="MaintenanceController/InteractionPoints/JogWheel"]
+scale = Vector3(0.72, 0.72, 0.72)
+shape = SubResource("ShapePoint")
+
+[node name="AlignmentPin" type="Area3D" parent="MaintenanceController/InteractionPoints"]
+position = Vector3(6.18, 1.68, 0.72)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_point")
+point_id = &"carousel_alignment_pin"
+component_id = &"alignment_pin"
+supported_action_ids = [&"try_alignment_pin"]
+interaction_range_m = 2.4
+alternate_action_id = &"try_alignment_pin"
+controller_path = NodePath("../..")
+
+[node name="Collision" type="CollisionShape3D" parent="MaintenanceController/InteractionPoints/AlignmentPin"]
+scale = Vector3(0.62, 0.62, 0.62)
+shape = SubResource("ShapePoint")
+
+[node name="ServiceHatch" type="Area3D" parent="MaintenanceController/InteractionPoints"]
+position = Vector3(6.12, 1.12, 0)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_point")
+point_id = &"carousel_hatch"
+component_id = &"service_hatch"
+supported_action_ids = [&"open_service_hatch", &"close_service_hatch"]
+interaction_range_m = 2.4
+action_id = &"open_service_hatch"
+interact_action_candidates = [&"close_service_hatch"]
+controller_path = NodePath("../..")
+
+[node name="Collision" type="CollisionShape3D" parent="MaintenanceController/InteractionPoints/ServiceHatch"]
+scale = Vector3(0.6, 0.82, 1.45)
+shape = SubResource("ShapePoint")
+
+[node name="BeltRatchet" type="Area3D" parent="MaintenanceController/InteractionPoints"]
+position = Vector3(6.18, 0.72, 0.62)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_point")
+point_id = &"carousel_tensioner"
+component_id = &"belt_ratchet"
+supported_action_ids = [&"ratchet_tension_push", &"ratchet_tension_pull"]
+interaction_range_m = 2.4
+tool_primary_action_id = &"ratchet_tension_push"
+tool_secondary_action_id = &"ratchet_tension_pull"
+controller_path = NodePath("../..")
+
+[node name="Collision" type="CollisionShape3D" parent="MaintenanceController/InteractionPoints/BeltRatchet"]
+scale = Vector3(0.58, 0.72, 0.58)
+shape = SubResource("ShapePoint")
+
+[node name="ReplacementBeltFeed" type="Area3D" parent="MaintenanceController/InteractionPoints"]
+position = Vector3(6.16, 0.68, -0.78)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_point")
+point_id = &"carousel_belt_socket"
+component_id = &"drive_belt"
+supported_action_ids = [&"replace_drive_belt"]
+interaction_range_m = 2.4
+alternate_action_id = &"replace_drive_belt"
+controller_path = NodePath("../..")
+
+[node name="Collision" type="CollisionShape3D" parent="MaintenanceController/InteractionPoints/ReplacementBeltFeed"]
+scale = Vector3(0.62, 0.72, 0.62)
+shape = SubResource("ShapePoint")
+
+[node name="EmptyTestLever" type="Area3D" parent="MaintenanceController/InteractionPoints"]
+position = Vector3(6.18, 1.82, -0.25)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_point")
+point_id = &"carousel_test"
+component_id = &"test_control"
+supported_action_ids = [&"empty_test"]
+interaction_range_m = 2.4
+action_id = &"empty_test"
+controller_path = NodePath("../..")
+
+[node name="Collision" type="CollisionShape3D" parent="MaintenanceController/InteractionPoints/EmptyTestLever"]
+scale = Vector3(0.58, 0.72, 0.58)
+shape = SubResource("ShapePoint")
+
+[node name="EntryGateControl" type="Area3D" parent="MaintenanceController/InteractionPoints"]
+position = Vector3(-5.72, 1.0, 6.18)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_point")
+point_id = &"carousel_entry_gate"
+component_id = &"entry_gate"
+supported_action_ids = [&"toggle_entry_gate"]
+interaction_range_m = 2.4
+action_id = &"toggle_entry_gate"
+controller_path = NodePath("../..")
+
+[node name="Control" type="MeshInstance3D" parent="MaintenanceController/InteractionPoints/EntryGateControl"]
+position = Vector3(0, -0.12, 0)
+scale = Vector3(1.0, 1.0, 1.0)
+mesh = SubResource("MeshGate")
+material_override = SubResource("MatGold")
+
+[node name="Label" type="Label3D" parent="MaintenanceController/InteractionPoints/EntryGateControl"]
+visible = false
+position = Vector3(0, 1.05, 0)
+text = "ENTRY GATE"
+font_size = 26
+outline_size = 8
+
+[node name="Collision" type="CollisionShape3D" parent="MaintenanceController/InteractionPoints/EntryGateControl"]
+shape = SubResource("ShapePoint")
+
+[node name="RestraintControl" type="Area3D" parent="MaintenanceController/InteractionPoints"]
+position = Vector3(-3.65, 1.0, 6.18)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_point")
+point_id = &"carousel_restraints"
+component_id = &"restraints"
+supported_action_ids = [&"toggle_restraints"]
+interaction_range_m = 2.4
+alternate_action_id = &"toggle_restraints"
+controller_path = NodePath("../..")
+
+[node name="Control" type="MeshInstance3D" parent="MaintenanceController/InteractionPoints/RestraintControl"]
+position = Vector3(0, 0.38, 0)
+scale = Vector3(0.72, 0.72, 0.72)
+mesh = SubResource("MeshPoint")
+material_override = SubResource("MatBlue")
+
+[node name="Label" type="Label3D" parent="MaintenanceController/InteractionPoints/RestraintControl"]
+visible = false
+position = Vector3(0, 1.02, 0)
+text = "RESTRAINT BANK"
+font_size = 26
+outline_size = 8
+
+[node name="Collision" type="CollisionShape3D" parent="MaintenanceController/InteractionPoints/RestraintControl"]
+shape = SubResource("ShapePoint")
+
+[node name="DispatchControl" type="Area3D" parent="MaintenanceController/InteractionPoints"]
+position = Vector3(-7.82, 0.82, 6.38)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_point")
+point_id = &"carousel_dispatch"
+component_id = &"dispatch_control"
+supported_action_ids = [&"dispatch_carousel"]
+interaction_range_m = 2.4
+action_id = &"dispatch_carousel"
+controller_path = NodePath("../..")
+
+[node name="Control" type="MeshInstance3D" parent="MaintenanceController/InteractionPoints/DispatchControl"]
+mesh = SubResource("MeshPoint")
+material_override = SubResource("MatGreen")
+
+[node name="Label" type="Label3D" parent="MaintenanceController/InteractionPoints/DispatchControl"]
+visible = false
+position = Vector3(0.04, 0.62, 0)
+rotation_degrees = Vector3(0, -90, 0)
+text = "DISPATCH"
+font_size = 26
+outline_size = 8
+
+[node name="Collision" type="CollisionShape3D" parent="MaintenanceController/InteractionPoints/DispatchControl"]
+shape = SubResource("ShapePoint")
+
+[node name="ProgramSelector" type="Area3D" parent="MaintenanceController/InteractionPoints"]
+position = Vector3(-7.82, 0.82, 5.86)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_point")
+point_id = &"carousel_program"
+component_id = &"ride_program"
+supported_action_ids = [&"select_program"]
+interaction_range_m = 2.4
+alternate_action_id = &"select_program"
+controller_path = NodePath("../..")
+
+[node name="Control" type="MeshInstance3D" parent="MaintenanceController/InteractionPoints/ProgramSelector"]
+rotation_degrees = Vector3(0, 0, 35)
+mesh = SubResource("MeshLever")
+material_override = SubResource("MatTeal")
+
+[node name="Label" type="Label3D" parent="MaintenanceController/InteractionPoints/ProgramSelector"]
+visible = false
+position = Vector3(0.04, 0.62, 0)
+rotation_degrees = Vector3(0, -90, 0)
+text = "PROGRAM A / B"
+font_size = 26
+outline_size = 8
+
+[node name="Collision" type="CollisionShape3D" parent="MaintenanceController/InteractionPoints/ProgramSelector"]
+shape = SubResource("ShapePoint")
+
+[node name="EmergencyStop" type="Area3D" parent="MaintenanceController/InteractionPoints"]
+position = Vector3(-7.82, 1.3, 6.12)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_point")
+point_id = &"carousel_emergency_stop"
+component_id = &"emergency_stop"
+supported_action_ids = [&"emergency_stop_or_reset"]
+interaction_range_m = 2.4
+action_id = &"emergency_stop_or_reset"
+controller_path = NodePath("../..")
+
+[node name="Button" type="MeshInstance3D" parent="MaintenanceController/InteractionPoints/EmergencyStop"]
+rotation_degrees = Vector3(0, 0, 90)
+scale = Vector3(1.45, 1.45, 1.45)
+mesh = SubResource("MeshEmergency")
+material_override = SubResource("MatRed")
+
+[node name="Label" type="Label3D" parent="MaintenanceController/InteractionPoints/EmergencyStop"]
+visible = false
+position = Vector3(0.04, 0.72, 0)
+rotation_degrees = Vector3(0, -90, 0)
+text = "EMERGENCY STOP"
+font_size = 28
+outline_size = 9
+
+[node name="Collision" type="CollisionShape3D" parent="MaintenanceController/InteractionPoints/EmergencyStop"]
+shape = SubResource("ShapePoint")
+
+[node name="PassengerStation" type="Area3D" parent="."]
+position = Vector3(-6, 0.7, 7.05)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_passenger")
+ride_path = NodePath("..")
+motion_anchor_path = NodePath("../RotatingAssembly")
+exit_marker_path = NodePath("../PassengerExit")
+seat_offset = Vector3(0, 0.55, -4.1)
+
+[node name="Marker" type="MeshInstance3D" parent="PassengerStation"]
+mesh = SubResource("MeshPoint")
+material_override = SubResource("MatGold")
+
+[node name="Label" type="Label3D" parent="PassengerStation"]
+position = Vector3(0, 0.8, 0)
+text = "BOARD / LEAVE"
+font_size = 27
+outline_size = 8
+
+[node name="Collision" type="CollisionShape3D" parent="PassengerStation"]
+shape = SubResource("ShapePoint")
+
+[node name="PassengerExit" type="Marker3D" parent="."]
+position = Vector3(6, 0, 9)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="QueueVisuals" type="Node3D" parent="."]
+
+[node name="QueueFloor" type="MeshInstance3D" parent="QueueVisuals"]
+position = Vector3(-3.2, 0.035, 11.5)
+mesh = SubResource("MeshQueueFloor")
+material_override = SubResource("MatWhite")
+
+[node name="Rail00" type="MeshInstance3D" parent="QueueVisuals"]
+position = Vector3(-3.2, 0.82, 8.55)
+mesh = SubResource("MeshRail")
+material_override = SubResource("MatQueue")
+
+[node name="Rail01" type="MeshInstance3D" parent="QueueVisuals"]
+position = Vector3(-3.2, 0.82, 9.55)
+mesh = SubResource("MeshRail")
+material_override = SubResource("MatQueue")
+
+[node name="Rail02" type="MeshInstance3D" parent="QueueVisuals"]
+position = Vector3(-3.2, 0.82, 10.55)
+mesh = SubResource("MeshRail")
+material_override = SubResource("MatQueue")
+
+[node name="Rail03" type="MeshInstance3D" parent="QueueVisuals"]
+position = Vector3(-3.2, 0.82, 11.55)
+mesh = SubResource("MeshRail")
+material_override = SubResource("MatQueue")
+
+[node name="Rail04" type="MeshInstance3D" parent="QueueVisuals"]
+position = Vector3(-3.2, 0.82, 12.55)
+mesh = SubResource("MeshRail")
+material_override = SubResource("MatQueue")
+
+[node name="Rail05" type="MeshInstance3D" parent="QueueVisuals"]
+position = Vector3(-3.2, 0.82, 13.55)
+mesh = SubResource("MeshRail")
+material_override = SubResource("MatQueue")
+
+[node name="Rail06" type="MeshInstance3D" parent="QueueVisuals"]
+position = Vector3(-3.2, 0.82, 14.45)
+mesh = SubResource("MeshRail")
+material_override = SubResource("MatQueue")
+
+[node name="PostA0" type="MeshInstance3D" parent="QueueVisuals"]
+position = Vector3(-6.55, 0.68, 8.55)
+mesh = SubResource("MeshRailPost")
+material_override = SubResource("MatQueue")
+
+[node name="PostA1" type="MeshInstance3D" parent="QueueVisuals"]
+position = Vector3(-6.55, 0.68, 10.55)
+mesh = SubResource("MeshRailPost")
+material_override = SubResource("MatQueue")
+
+[node name="PostA2" type="MeshInstance3D" parent="QueueVisuals"]
+position = Vector3(-6.55, 0.68, 12.55)
+mesh = SubResource("MeshRailPost")
+material_override = SubResource("MatQueue")
+
+[node name="PostA3" type="MeshInstance3D" parent="QueueVisuals"]
+position = Vector3(-6.55, 0.68, 14.45)
+mesh = SubResource("MeshRailPost")
+material_override = SubResource("MatQueue")
+
+[node name="PostB0" type="MeshInstance3D" parent="QueueVisuals"]
+position = Vector3(0.15, 0.68, 8.55)
+mesh = SubResource("MeshRailPost")
+material_override = SubResource("MatQueue")
+
+[node name="PostB1" type="MeshInstance3D" parent="QueueVisuals"]
+position = Vector3(0.15, 0.68, 10.55)
+mesh = SubResource("MeshRailPost")
+material_override = SubResource("MatQueue")
+
+[node name="PostB2" type="MeshInstance3D" parent="QueueVisuals"]
+position = Vector3(0.15, 0.68, 12.55)
+mesh = SubResource("MeshRailPost")
+material_override = SubResource("MatQueue")
+
+[node name="PostB3" type="MeshInstance3D" parent="QueueVisuals"]
+position = Vector3(0.15, 0.68, 14.45)
+mesh = SubResource("MeshRailPost")
+material_override = SubResource("MatQueue")
+
+[node name="QueueLabel" type="Label3D" parent="QueueVisuals"]
+position = Vector3(-6.6, 1.65, 9)
+text = "QUEUE ENTRY"
+font_size = 30
+outline_size = 9
+
+[node name="QueueSockets" type="Node3D" parent="."]
+
+[node name="Queue00" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-6, 0, 9)
+
+[node name="Queue01" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-5.2, 0, 9)
+
+[node name="Queue02" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-4.4, 0, 9)
+
+[node name="Queue03" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-3.6, 0, 9)
+
+[node name="Queue04" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-2.8, 0, 9)
+
+[node name="Queue05" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-2, 0, 9)
+
+[node name="Queue06" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-1.2, 0, 9)
+
+[node name="Queue07" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-0.4, 0, 9)
+
+[node name="Queue08" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-0.4, 0, 10)
+
+[node name="Queue09" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-1.2, 0, 10)
+
+[node name="Queue10" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-2, 0, 10)
+
+[node name="Queue11" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-2.8, 0, 10)
+
+[node name="Queue12" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-3.6, 0, 10)
+
+[node name="Queue13" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-4.4, 0, 10)
+
+[node name="Queue14" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-5.2, 0, 10)
+
+[node name="Queue15" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-6, 0, 10)
+
+[node name="Queue16" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-6, 0, 11)
+
+[node name="Queue17" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-5.2, 0, 11)
+
+[node name="Queue18" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-4.4, 0, 11)
+
+[node name="Queue19" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-3.6, 0, 11)
+
+[node name="Queue20" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-2.8, 0, 11)
+
+[node name="Queue21" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-2, 0, 11)
+
+[node name="Queue22" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-1.2, 0, 11)
+
+[node name="Queue23" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-0.4, 0, 11)
+
+[node name="Queue24" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-0.4, 0, 12)
+
+[node name="Queue25" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-1.2, 0, 12)
+
+[node name="Queue26" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-2, 0, 12)
+
+[node name="Queue27" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-2.8, 0, 12)
+
+[node name="Queue28" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-3.6, 0, 12)
+
+[node name="Queue29" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-4.4, 0, 12)
+
+[node name="Queue30" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-5.2, 0, 12)
+
+[node name="Queue31" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-6, 0, 12)
+
+[node name="Queue32" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-6, 0, 13)
+
+[node name="Queue33" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-5.2, 0, 13)
+
+[node name="Queue34" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-4.4, 0, 13)
+
+[node name="Queue35" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-3.6, 0, 13)
+
+[node name="Queue36" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-2.8, 0, 13)
+
+[node name="Queue37" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-2, 0, 13)
+
+[node name="Queue38" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-1.2, 0, 13)
+
+[node name="Queue39" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-0.4, 0, 13)
+
+[node name="Queue40" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-0.4, 0, 14)
+
+[node name="Queue41" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-1.2, 0, 14)
+
+[node name="Queue42" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-2, 0, 14)
+
+[node name="Queue43" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-2.8, 0, 14)
+
+[node name="Queue44" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-3.6, 0, 14)
+
+[node name="Queue45" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-4.4, 0, 14)
+
+[node name="Queue46" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-5.2, 0, 14)
+
+[node name="Queue47" type="Marker3D" parent="QueueSockets"]
+position = Vector3(-6, 0, 14)
+
+[node name="UpgradeVisuals" type="Node3D" parent="."]
+
+[node name="FastGates" type="Node3D" parent="UpgradeVisuals"]
+visible = false
+
+[node name="EntryGate" type="MeshInstance3D" parent="UpgradeVisuals/FastGates"]
+position = Vector3(-5.25, 1.2, -1.7)
+mesh = SubResource("MeshUpgradeGate")
+material_override = SubResource("MatBlue")
+
+[node name="ExitGate" type="MeshInstance3D" parent="UpgradeVisuals/FastGates"]
+position = Vector3(-6.85, 1.2, 1.7)
+mesh = SubResource("MeshUpgradeGate")
+material_override = SubResource("MatBlue")
+
+[node name="WeatherCanopy" type="Node3D" parent="UpgradeVisuals"]
+visible = false
+
+[node name="Roof" type="MeshInstance3D" parent="UpgradeVisuals/WeatherCanopy"]
+position = Vector3(-6.2, 3.25, 0)
+mesh = SubResource("MeshCanopyRoof")
+material_override = SubResource("MatGold")
+
+[node name="PostA" type="MeshInstance3D" parent="UpgradeVisuals/WeatherCanopy"]
+position = Vector3(-8.65, 1.6, -1.85)
+mesh = SubResource("MeshCanopyPost")
+material_override = SubResource("MatBlue")
+
+[node name="PostB" type="MeshInstance3D" parent="UpgradeVisuals/WeatherCanopy"]
+position = Vector3(-3.75, 1.6, -1.85)
+mesh = SubResource("MeshCanopyPost")
+material_override = SubResource("MatBlue")
+
+[node name="PostC" type="MeshInstance3D" parent="UpgradeVisuals/WeatherCanopy"]
+position = Vector3(-8.65, 1.6, 1.85)
+mesh = SubResource("MeshCanopyPost")
+material_override = SubResource("MatBlue")
+
+[node name="PostD" type="MeshInstance3D" parent="UpgradeVisuals/WeatherCanopy"]
+position = Vector3(-3.75, 1.6, 1.85)
+mesh = SubResource("MeshCanopyPost")
+material_override = SubResource("MatBlue")
+
+[node name="CarouselPresentationController" type="Node" parent="."]
+script = ExtResource("8_presentation")

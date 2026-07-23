@@ -1,0 +1,66 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://gameplay/construction/props/park_trash_bin.gd" id="1_bin"]
+[ext_resource type="Script" path="res://gameplay/construction/props/trash_bin_interaction.gd" id="2_interaction"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_bin"]
+albedo_color = Color(0.04, 0.32, 0.31, 1)
+metallic = 0.4
+roughness = 0.58
+
+[sub_resource type="CylinderMesh" id="Mesh_bin"]
+top_radius = 0.25
+bottom_radius = 0.28
+height = 1.0
+radial_segments = 16
+
+[sub_resource type="TorusMesh" id="Mesh_rim"]
+inner_radius = 0.22
+outer_radius = 0.31
+rings = 12
+ring_segments = 20
+
+[sub_resource type="CylinderShape3D" id="Shape_bin"]
+radius = 0.28
+height = 1.0
+
+[sub_resource type="CylinderShape3D" id="Shape_interaction"]
+radius = 0.65
+height = 1.5
+
+[node name="TrashBin" type="Node3D"]
+script = ExtResource("1_bin")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Bin" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 0.5, 0)
+mesh = SubResource("Mesh_bin")
+material_override = SubResource("Mat_bin")
+
+[node name="Rim" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 1.01, 0)
+mesh = SubResource("Mesh_rim")
+material_override = SubResource("Mat_bin")
+
+[node name="Collision" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("Shape_bin")
+
+[node name="Interaction" type="Area3D" parent="."]
+position = Vector3(0, 0.75, 0)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("2_interaction")
+
+[node name="Collision" type="CollisionShape3D" parent="Interaction"]
+shape = SubResource("Shape_interaction")
+
+[node name="StatusLabel" type="Label3D" parent="."]
+position = Vector3(0, 1.45, 0)
+billboard = 1
+no_depth_test = true
+text = "BIN 0/30"
+font_size = 20
+outline_size = 8
+modulate = Color(0.45, 0.95, 0.68, 1)

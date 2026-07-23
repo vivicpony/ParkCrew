@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RideDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://gameplay/rides/ride_definition.gd" id="1_definition"]
+
+[resource]
+script = ExtResource("1_definition")
+object_id = &"R03_PIRATE_SHIP_STORM_SIDE"
+display_name = "Storm Side Pirate Ship"
+footprint_m = Vector2(26, 14)
+operational_envelope_m = Vector3(30, 22, 20)
+build_cost = 12000
+power_kw = 48.0
+capacity = 32
+queue_capacity = 72
+queue_spacing_m = 0.8
+ticket_price = 5
+load_time_s = 35.0
+cycle_time_s = 95.0
+unload_time_s = 25.0

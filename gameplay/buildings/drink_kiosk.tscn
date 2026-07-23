@@ -1,0 +1,73 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://art/generated/vertical_slice/drink_kiosk.glb" id="1_visual"]
+[ext_resource type="Script" path="res://gameplay/buildings/drink_kiosk.gd" id="2_script"]
+[ext_resource type="Resource" path="res://gameplay/buildings/drink_kiosk_definition.tres" id="3_definition"]
+[ext_resource type="Script" path="res://gameplay/buildings/drink_kiosk_counter.gd" id="4_counter"]
+
+[sub_resource type="BoxShape3D" id="Shape_body"]
+size = Vector3(4, 3.4, 3)
+
+[sub_resource type="StandardMaterial3D" id="Mat_counter"]
+albedo_color = Color(0.08, 0.32, 0.42, 1)
+metallic = 0.25
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="Mesh_counter"]
+size = Vector3(2.8, 1.05, 0.32)
+
+[sub_resource type="BoxShape3D" id="Shape_counter"]
+size = Vector3(3.0, 1.3, 0.6)
+
+[node name="DrinkKiosk" type="Node3D"]
+script = ExtResource("2_script")
+definition = ExtResource("3_definition")
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Collision" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 1.7, 0)
+shape = SubResource("Shape_body")
+
+[node name="QueueOrigin" type="Marker3D" parent="."]
+unique_name_in_owner = true
+position = Vector3(0, 0, -3)
+
+[node name="ServicePoint" type="Marker3D" parent="."]
+unique_name_in_owner = true
+position = Vector3(0, 0, -2.1)
+
+[node name="GuestExit" type="Marker3D" parent="."]
+unique_name_in_owner = true
+position = Vector3(2.5, 0, -2.1)
+
+[node name="VendorWorkPoint" type="Marker3D" parent="."]
+unique_name_in_owner = true
+position = Vector3(1.65, 0, -2.2)
+
+[node name="ManualCounter" type="Area3D" parent="."]
+unique_name_in_owner = true
+position = Vector3(0, 1.15, -1.68)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_counter")
+kiosk_path = NodePath("..")
+
+[node name="Mesh" type="MeshInstance3D" parent="ManualCounter"]
+mesh = SubResource("Mesh_counter")
+material_override = SubResource("Mat_counter")
+
+[node name="Collision" type="CollisionShape3D" parent="ManualCounter"]
+shape = SubResource("Shape_counter")
+
+[node name="StatusLabel" type="Label3D" parent="."]
+unique_name_in_owner = true
+position = Vector3(0, 4.15, 0)
+billboard = 1
+no_depth_test = true
+text = "DRINK KIOSK"
+font_size = 28
+outline_size = 10
+modulate = Color(0.82, 0.98, 1, 1)

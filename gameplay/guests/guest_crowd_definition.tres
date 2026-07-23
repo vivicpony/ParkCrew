@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="GuestCrowdDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://gameplay/guests/guest_crowd_definition.gd" id="1_definition"]
+
+[resource]
+script = ExtResource("1_definition")
+walking_speed_mps = 1.45
+simulation_step_s = 0.25
+decision_interval_min_s = 3.0
+decision_interval_max_s = 8.0
+target_lock_s = 8.0
+queue_spacing_m = 0.8
+segment_preference_bonus = 0.85
+fun_start_min = 55.0
+fun_start_max = 85.0
+fun_decay_per_s = 0.035
+fun_critical = 25.0
+thirst_start_min = 55.0
+thirst_start_max = 100.0
+thirst_decay_per_s = 0.06
+thirst_need_fit_threshold = 40.0
+thirst_critical = 20.0
+drink_cooldown_s = 90.0
+toilet_start_min = 70.0
+toilet_start_max = 100.0
+toilet_decay_per_s = 0.035
+toilet_need_fit_threshold = 35.0
+toilet_critical = 15.0
+toilet_cooldown_s = 180.0
+rest_start_min = 65.0
+rest_start_max = 100.0
+rest_decay_per_s = 0.025
+rest_critical = 20.0
+bench_rest_gain_per_s = 1.8
+bench_capacity = 3
+bench_coverage_m = 35.0
+trash_bin_capacity = 30
+trash_bin_coverage_m = 20.0
+ride_visit_time_s = 18.0
+ride_fun_gain = 42.0
+drink_thirst_gain = 72.0

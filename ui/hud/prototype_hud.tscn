@@ -1,0 +1,220 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://ui/hud/prototype_hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+bg_color = Color(0.035, 0.055, 0.06, 0.88)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[node name="PrototypeHud" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="StatusPanel" type="PanelContainer" parent="."]
+offset_left = 18.0
+offset_top = 18.0
+offset_right = 470.0
+offset_bottom = 234.0
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Status" type="VBoxContainer" parent="StatusPanel"]
+theme_override_constants/separation = 5
+
+[node name="PhaseLabel" type="Label" parent="StatusPanel/Status"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.98, 0.82, 0.3, 1)
+theme_override_font_sizes/font_size = 18
+text = "Day 1 · Preparation · 03:00"
+
+[node name="CashLabel" type="Label" parent="StatusPanel/Status"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.48, 0.92, 0.58, 1)
+theme_override_font_sizes/font_size = 18
+text = "$8000"
+
+[node name="GuestLabel" type="Label" parent="StatusPanel/Status"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.48, 0.92, 0.58, 1)
+theme_override_font_sizes/font_size = 16
+text = "Guests 80  ·  Satisfaction 74  ·  Litter 0"
+
+[node name="RideLabel" type="Label" parent="StatusPanel/Status"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 16
+text = "Golden Circle Carousel · Closed · DRIVE FAULT"
+
+[node name="NetworkLabel" type="Label" parent="StatusPanel/Status"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.55, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "Offline"
+
+[node name="PowerLabel" type="Label" parent="StatusPanel/Status"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.48, 0.92, 0.58, 1)
+theme_override_font_sizes/font_size = 14
+text = "Power OFFLINE · Start generator in service yard"
+
+[node name="WeatherLabel" type="Label" parent="StatusPanel/Status"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.62, 0.8, 0.95, 1)
+theme_override_font_sizes/font_size = 14
+text = "Weather · Clear"
+
+[node name="InventoryLabel" type="Label" parent="StatusPanel/Status"]
+unique_name_in_owner = true
+visible = false
+theme_override_colors/font_color = Color(1, 0.78, 0.28, 1)
+theme_override_font_sizes/font_size = 14
+text = "Carrying · Drive Belt ×1"
+
+[node name="Crosshair" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -15.0
+offset_right = 8.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.82)
+theme_override_font_sizes/font_size = 24
+text = "+"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -90.0
+offset_right = 280.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="BuildLabel" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -430.0
+offset_top = -130.0
+offset_right = 430.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 16
+text = "[B] Build mode"
+horizontal_alignment = 1
+
+[node name="SaveToast" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = -48.0
+offset_right = 440.0
+offset_bottom = -18.0
+grow_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 16
+text = "Saved · autosave_0"
+
+[node name="SummaryPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -195.0
+offset_right = 260.0
+offset_bottom = 195.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Content" type="VBoxContainer" parent="SummaryPanel"]
+theme_override_constants/separation = 14
+
+[node name="SummaryTitle" type="Label" parent="SummaryPanel/Content"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.98, 0.82, 0.3, 1)
+theme_override_font_sizes/font_size = 24
+text = "Day 1 complete"
+horizontal_alignment = 1
+
+[node name="SummaryBody" type="Label" parent="SummaryPanel/Content"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 17
+text = "Visitors  80\nEntry  $480    Rides  $180    Food  $176\nGoods  -$44    Wages  -$250    Power  -$18\nMaintenance  -$34    Construction  -$0\nPark fee  -$100\n\nNet profit  +$390\nCash after operations  $8390\nCurrent cash  $8390\n\n[F8] Start next day"
+horizontal_alignment = 1
+
+[node name="UpgradeLabel" type="Label" parent="SummaryPanel/Content"]
+unique_name_in_owner = true
+visible = false
+theme_override_colors/font_color = Color(0.98, 0.82, 0.3, 1)
+theme_override_font_sizes/font_size = 16
+text = "[U] Reinvest $250 · Carousel Fast Gates · loading time −4 s"
+horizontal_alignment = 1
+
+[node name="Help" type="Label" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -360.0
+offset_top = 22.0
+offset_right = -18.0
+offset_bottom = 98.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.7)
+theme_override_font_sizes/font_size = 14
+text = "WASD move/drive · Space jump/brake · E interact/exit · F alternate\nLMB/RMB use tool · C ride camera · B build · I/U reinvest · N next day · F5/F9 save/load · Esc mouse"
+horizontal_alignment = 2
+
+[node name="ObjectivePanel" type="PanelContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -470.0
+offset_top = 112.0
+offset_right = -18.0
+offset_bottom = 292.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="ObjectiveLabel" type="Label" parent="ObjectivePanel"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.92, 0.95, 0.96, 1)
+theme_override_font_sizes/font_size = 14
+text = "SHARED OBJECTIVES · [T] claim next\n○ Repair and open the Carousel\n○ Place three park props  0/3\n○ Complete the first day\n○ Choose and install one reinvestment\n○ Ride as a passenger"

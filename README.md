@@ -26,6 +26,16 @@ microdetails part of implementation rather than an unspecified final polish pass
 powershell -ExecutionPolicy Bypass -File .\tools\verify.ps1
 ```
 
+The current interaction redesign is being compared outside the production park:
+
+```powershell
+.\tools\run_interaction_lab.ps1
+```
+
+Keys `1`/`2`/`3` select Running Balance, Suspended Motor, and Living Belt. This R&D scene does not replace
+the main scene and its automated tests are not human fun evidence. The exact comparison and reject protocol
+is in [`docs/design/interaction_lab_v1.md`](docs/design/interaction_lab_v1.md).
+
 Controls: `WASD`, mouse, `Space`, `Shift`, `E` for primary interaction, `F` for alternate interaction,
 and `LMB`/`RMB` for the primary/alternate tool action. `E` also enters/leaves the utility cart.
 `C` toggles the ride comfort camera. `B` opens build mode, `Tab` cycles a blueprint, `R` rotates it,

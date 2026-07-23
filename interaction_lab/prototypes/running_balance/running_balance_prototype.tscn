@@ -1,0 +1,460 @@
+[gd_scene load_steps=30 format=3]
+
+[ext_resource type="Script" path="res://interaction_lab/prototypes/running_balance/running_balance_prototype.gd" id="1_script"]
+[ext_resource type="Resource" path="res://interaction_lab/prototypes/running_balance/running_balance_definition.tres" id="2_definition"]
+
+[sub_resource type="StandardMaterial3D" id="Material_floor"]
+albedo_color = Color(0.085, 0.11, 0.13, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Material_disk"]
+albedo_color = Color(0.12, 0.38, 0.48, 1)
+metallic = 0.42
+roughness = 0.48
+
+[sub_resource type="StandardMaterial3D" id="Material_rim"]
+albedo_color = Color(0.95, 0.67, 0.13, 1)
+metallic = 0.55
+roughness = 0.34
+
+[sub_resource type="StandardMaterial3D" id="Material_dark"]
+albedo_color = Color(0.12, 0.17, 0.21, 1)
+metallic = 0.42
+roughness = 0.52
+
+[sub_resource type="StandardMaterial3D" id="Material_wood"]
+albedo_color = Color(0.73, 0.39, 0.14, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="Material_weight"]
+albedo_color = Color(0.84, 0.19, 0.13, 1)
+metallic = 0.64
+roughness = 0.27
+
+[sub_resource type="StandardMaterial3D" id="Material_p2"]
+albedo_color = Color(0.24, 0.82, 0.65, 1)
+roughness = 0.52
+
+[sub_resource type="StandardMaterial3D" id="Material_white"]
+albedo_color = Color(0.88, 0.91, 0.89, 1)
+roughness = 0.62
+
+[sub_resource type="StandardMaterial3D" id="Material_push"]
+albedo_color = Color(0.22, 0.78, 1, 1)
+emission_enabled = true
+emission = Color(0.03, 0.22, 0.34, 1)
+emission_energy_multiplier = 1.15
+
+[sub_resource type="StandardMaterial3D" id="Material_pull"]
+albedo_color = Color(1, 0.53, 0.22, 1)
+emission_enabled = true
+emission = Color(0.34, 0.09, 0.02, 1)
+emission_energy_multiplier = 1.15
+
+[sub_resource type="StandardMaterial3D" id="Material_arrow"]
+albedo_color = Color(0.95, 0.18, 0.23, 1)
+emission_enabled = true
+emission = Color(0.31, 0.01, 0.02, 1)
+emission_energy_multiplier = 1.25
+
+[sub_resource type="BoxMesh" id="Mesh_floor"]
+size = Vector3(8, 0.12, 8)
+
+[sub_resource type="CylinderMesh" id="Mesh_disk"]
+top_radius = 2.4
+bottom_radius = 2.4
+height = 0.38
+radial_segments = 64
+
+[sub_resource type="CylinderMesh" id="Mesh_rim"]
+top_radius = 2.48
+bottom_radius = 2.48
+height = 0.16
+radial_segments = 64
+
+[sub_resource type="CylinderMesh" id="Mesh_socket"]
+top_radius = 0.25
+bottom_radius = 0.25
+height = 0.10
+radial_segments = 24
+
+[sub_resource type="BoxMesh" id="Mesh_socket_notch"]
+size = Vector3(0.12, 0.08, 0.36)
+
+[sub_resource type="BoxMesh" id="Mesh_mast"]
+size = Vector3(0.13, 1.45, 0.13)
+
+[sub_resource type="SphereMesh" id="Mesh_mast_head"]
+radius = 0.22
+height = 0.44
+radial_segments = 24
+rings = 12
+
+[sub_resource type="BoxMesh" id="Mesh_token"]
+size = Vector3(0.25, 0.07, 0.19)
+
+[sub_resource type="BoxMesh" id="Mesh_arrow_shaft"]
+size = Vector3(0.08, 0.025, 0.92)
+
+[sub_resource type="PrismMesh" id="Mesh_arrow_head"]
+size = Vector3(0.32, 0.04, 0.34)
+
+[sub_resource type="CylinderMesh" id="Mesh_weight"]
+top_radius = 0.23
+bottom_radius = 0.23
+height = 0.32
+radial_segments = 20
+
+[sub_resource type="CapsuleMesh" id="Mesh_avatar"]
+radius = 0.23
+height = 0.90
+radial_segments = 20
+rings = 8
+
+[sub_resource type="BoxMesh" id="Mesh_station"]
+size = Vector3(1.45, 0.25, 0.72)
+
+[sub_resource type="CylinderMesh" id="Mesh_crank_axle"]
+top_radius = 0.10
+bottom_radius = 0.10
+height = 0.64
+radial_segments = 16
+
+[sub_resource type="BoxMesh" id="Mesh_handle"]
+size = Vector3(0.13, 0.92, 0.13)
+
+[sub_resource type="BoxMesh" id="Mesh_bar"]
+size = Vector3(0.10, 0.72, 0.10)
+
+[sub_resource type="BoxMesh" id="Mesh_tach"]
+size = Vector3(1.15, 0.72, 0.10)
+
+[sub_resource type="BoxMesh" id="Mesh_needle"]
+size = Vector3(0.055, 0.48, 0.055)
+
+[sub_resource type="SphereMesh" id="Mesh_lamp"]
+radius = 0.10
+height = 0.20
+radial_segments = 16
+rings = 8
+
+[node name="RunningBalancePrototype" type="Node3D"]
+script = ExtResource("1_script")
+definition = ExtResource("2_definition")
+
+[node name="ArenaFloor" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.07, 0)
+mesh = SubResource("Mesh_floor")
+material_override = SubResource("Material_floor")
+
+[node name="DiskVisual" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Disk" type="MeshInstance3D" parent="DiskVisual"]
+position = Vector3(0, 0.23, 0)
+mesh = SubResource("Mesh_disk")
+material_override = SubResource("Material_disk")
+
+[node name="Rim" type="MeshInstance3D" parent="DiskVisual"]
+position = Vector3(0, 0.32, 0)
+mesh = SubResource("Mesh_rim")
+material_override = SubResource("Material_rim")
+
+[node name="Socket0" type="Node3D" parent="DiskVisual"]
+unique_name_in_owner = true
+position = Vector3(1.65, 0.48, 0)
+[node name="Marker" type="MeshInstance3D" parent="DiskVisual/Socket0"]
+mesh = SubResource("Mesh_socket")
+material_override = SubResource("Material_dark")
+[node name="Notch" type="MeshInstance3D" parent="DiskVisual/Socket0"]
+position = Vector3(0, 0.08, 0)
+mesh = SubResource("Mesh_socket_notch")
+material_override = SubResource("Material_white")
+
+[node name="Socket1" type="Node3D" parent="DiskVisual"]
+unique_name_in_owner = true
+position = Vector3(0.825, 0.48, 1.42894)
+rotation = Vector3(0, -1.0472, 0)
+[node name="Marker" type="MeshInstance3D" parent="DiskVisual/Socket1"]
+mesh = SubResource("Mesh_socket")
+material_override = SubResource("Material_dark")
+[node name="Notch" type="MeshInstance3D" parent="DiskVisual/Socket1"]
+position = Vector3(0, 0.08, 0)
+mesh = SubResource("Mesh_socket_notch")
+material_override = SubResource("Material_white")
+
+[node name="Socket2" type="Node3D" parent="DiskVisual"]
+unique_name_in_owner = true
+position = Vector3(-0.825, 0.48, 1.42894)
+rotation = Vector3(0, -2.0944, 0)
+[node name="Marker" type="MeshInstance3D" parent="DiskVisual/Socket2"]
+mesh = SubResource("Mesh_socket")
+material_override = SubResource("Material_dark")
+[node name="Notch" type="MeshInstance3D" parent="DiskVisual/Socket2"]
+position = Vector3(0, 0.08, 0)
+mesh = SubResource("Mesh_socket_notch")
+material_override = SubResource("Material_white")
+
+[node name="Socket3" type="Node3D" parent="DiskVisual"]
+unique_name_in_owner = true
+position = Vector3(-1.65, 0.48, 0)
+rotation = Vector3(0, 3.14159, 0)
+[node name="Marker" type="MeshInstance3D" parent="DiskVisual/Socket3"]
+mesh = SubResource("Mesh_socket")
+material_override = SubResource("Material_dark")
+[node name="Notch" type="MeshInstance3D" parent="DiskVisual/Socket3"]
+position = Vector3(0, 0.08, 0)
+mesh = SubResource("Mesh_socket_notch")
+material_override = SubResource("Material_white")
+
+[node name="Socket4" type="Node3D" parent="DiskVisual"]
+unique_name_in_owner = true
+position = Vector3(-0.825, 0.48, -1.42894)
+rotation = Vector3(0, 2.0944, 0)
+[node name="Marker" type="MeshInstance3D" parent="DiskVisual/Socket4"]
+mesh = SubResource("Mesh_socket")
+material_override = SubResource("Material_dark")
+[node name="Notch" type="MeshInstance3D" parent="DiskVisual/Socket4"]
+position = Vector3(0, 0.08, 0)
+mesh = SubResource("Mesh_socket_notch")
+material_override = SubResource("Material_white")
+
+[node name="Socket5" type="Node3D" parent="DiskVisual"]
+unique_name_in_owner = true
+position = Vector3(0.825, 0.48, -1.42894)
+rotation = Vector3(0, 1.0472, 0)
+[node name="Marker" type="MeshInstance3D" parent="DiskVisual/Socket5"]
+mesh = SubResource("Mesh_socket")
+material_override = SubResource("Material_dark")
+[node name="Notch" type="MeshInstance3D" parent="DiskVisual/Socket5"]
+position = Vector3(0, 0.08, 0)
+mesh = SubResource("Mesh_socket_notch")
+material_override = SubResource("Material_white")
+
+[node name="MastPivot" type="Node3D" parent="DiskVisual"]
+unique_name_in_owner = true
+position = Vector3(0, 0.46, 0)
+[node name="Mast" type="MeshInstance3D" parent="DiskVisual/MastPivot"]
+position = Vector3(0, 0.72, 0)
+mesh = SubResource("Mesh_mast")
+material_override = SubResource("Material_white")
+[node name="Head" type="MeshInstance3D" parent="DiskVisual/MastPivot"]
+position = Vector3(0, 1.47, 0)
+mesh = SubResource("Mesh_mast_head")
+material_override = SubResource("Material_arrow")
+
+[node name="Token0" type="MeshInstance3D" parent="DiskVisual"]
+unique_name_in_owner = true
+position = Vector3(-0.36, 0.53, -0.12)
+mesh = SubResource("Mesh_token")
+material_override = SubResource("Material_wood")
+[node name="Token1" type="MeshInstance3D" parent="DiskVisual"]
+unique_name_in_owner = true
+position = Vector3(0, 0.53, 0.28)
+mesh = SubResource("Mesh_token")
+material_override = SubResource("Material_wood")
+[node name="Token2" type="MeshInstance3D" parent="DiskVisual"]
+unique_name_in_owner = true
+position = Vector3(0.36, 0.53, -0.12)
+mesh = SubResource("Mesh_token")
+material_override = SubResource("Material_wood")
+
+[node name="CauseArrow" type="Node3D" parent="DiskVisual"]
+unique_name_in_owner = true
+position = Vector3(0, 0.525, 0)
+[node name="Shaft" type="MeshInstance3D" parent="DiskVisual/CauseArrow"]
+position = Vector3(0, 0, 0.46)
+mesh = SubResource("Mesh_arrow_shaft")
+material_override = SubResource("Material_arrow")
+[node name="Head" type="MeshInstance3D" parent="DiskVisual/CauseArrow"]
+position = Vector3(0, 0, 1.0)
+rotation = Vector3(0, 1.5708, 0)
+mesh = SubResource("Mesh_arrow_head")
+material_override = SubResource("Material_arrow")
+
+[node name="Counterweight" type="Node3D" parent="."]
+unique_name_in_owner = true
+position = Vector3(0, 0.6, 0)
+[node name="CounterweightBody" type="MeshInstance3D" parent="Counterweight"]
+unique_name_in_owner = true
+mesh = SubResource("Mesh_weight")
+material_override = SubResource("Material_weight")
+[node name="Grip" type="MeshInstance3D" parent="Counterweight"]
+position = Vector3(0, 0.25, 0)
+mesh = SubResource("Mesh_bar")
+scale = Vector3(1.7, 0.35, 1)
+material_override = SubResource("Material_dark")
+
+[node name="P2Avatar" type="Node3D" parent="."]
+unique_name_in_owner = true
+position = Vector3(0, 0.87, 0)
+[node name="Body" type="MeshInstance3D" parent="P2Avatar"]
+mesh = SubResource("Mesh_avatar")
+material_override = SubResource("Material_p2")
+[node name="Facing" type="MeshInstance3D" parent="P2Avatar"]
+position = Vector3(0, 0.25, -0.25)
+scale = Vector3(0.5, 0.24, 0.5)
+mesh = SubResource("Mesh_mast_head")
+material_override = SubResource("Material_white")
+
+[node name="CrankStation" type="Node3D" parent="."]
+position = Vector3(0, 0, 3.0)
+[node name="Base" type="MeshInstance3D" parent="CrankStation"]
+position = Vector3(0, 0.125, 0)
+mesh = SubResource("Mesh_station")
+material_override = SubResource("Material_dark")
+[node name="Axle" type="MeshInstance3D" parent="CrankStation"]
+position = Vector3(0, 0.86, 0)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("Mesh_crank_axle")
+material_override = SubResource("Material_rim")
+[node name="HandlePivot" type="Node3D" parent="CrankStation"]
+unique_name_in_owner = true
+position = Vector3(-0.26, 0.86, -0.18)
+[node name="Handle" type="MeshInstance3D" parent="CrankStation/HandlePivot"]
+position = Vector3(0, 0.44, 0)
+mesh = SubResource("Mesh_handle")
+material_override = SubResource("Material_push")
+[node name="PushLabel" type="Label3D" parent="CrankStation/HandlePivot"]
+position = Vector3(-0.35, 0.92, 0)
+text = "ЛКМ / ПКМ"
+font_size = 28
+outline_size = 8
+billboard = 1
+
+[node name="BrakePivot" type="Node3D" parent="CrankStation"]
+unique_name_in_owner = true
+position = Vector3(0.55, 0.54, -0.08)
+[node name="Lever" type="MeshInstance3D" parent="CrankStation/BrakePivot"]
+position = Vector3(0, 0.35, 0)
+mesh = SubResource("Mesh_bar")
+material_override = SubResource("Material_pull")
+[node name="BrakeLabel" type="Label3D" parent="CrankStation/BrakePivot"]
+position = Vector3(0.08, 0.85, 0)
+text = "F ТОРМОЗ"
+font_size = 25
+outline_size = 8
+billboard = 1
+
+[node name="TachPanel" type="MeshInstance3D" parent="CrankStation"]
+position = Vector3(-1.0, 0.87, 0)
+mesh = SubResource("Mesh_tach")
+material_override = SubResource("Material_dark")
+[node name="TachNeedlePivot" type="Node3D" parent="CrankStation"]
+unique_name_in_owner = true
+position = Vector3(-1.0, 0.72, -0.065)
+[node name="Needle" type="MeshInstance3D" parent="CrankStation/TachNeedlePivot"]
+position = Vector3(0, 0.24, 0)
+mesh = SubResource("Mesh_needle")
+material_override = SubResource("Material_white")
+[node name="BandStripe0" type="MeshInstance3D" parent="CrankStation"]
+position = Vector3(-1.27, 1.13, -0.065)
+rotation = Vector3(0, 0, -0.38)
+scale = Vector3(0.65, 0.22, 1)
+mesh = SubResource("Mesh_needle")
+material_override = SubResource("Material_push")
+[node name="BandStripe1" type="MeshInstance3D" parent="CrankStation"]
+position = Vector3(-1.08, 1.24, -0.065)
+rotation = Vector3(0, 0, -0.10)
+scale = Vector3(0.65, 0.22, 1)
+mesh = SubResource("Mesh_needle")
+material_override = SubResource("Material_white")
+[node name="BandStripe2" type="MeshInstance3D" parent="CrankStation"]
+position = Vector3(-0.87, 1.22, -0.065)
+rotation = Vector3(0, 0, 0.18)
+scale = Vector3(0.65, 0.22, 1)
+mesh = SubResource("Mesh_needle")
+material_override = SubResource("Material_push")
+
+[node name="StableLamp" type="MeshInstance3D" parent="CrankStation"]
+unique_name_in_owner = true
+position = Vector3(-0.48, 0.45, -0.22)
+mesh = SubResource("Mesh_lamp")
+material_override = SubResource("Material_dark")
+
+[node name="LimiterFlag" type="Node3D" parent="CrankStation"]
+unique_name_in_owner = true
+position = Vector3(0.82, 1.42, 0)
+visible = false
+[node name="Pole" type="MeshInstance3D" parent="CrankStation/LimiterFlag"]
+position = Vector3(0, -0.35, 0)
+mesh = SubResource("Mesh_bar")
+scale = Vector3(0.7, 1, 0.7)
+material_override = SubResource("Material_dark")
+[node name="Stripe0" type="MeshInstance3D" parent="CrankStation/LimiterFlag"]
+position = Vector3(0.22, 0.08, 0)
+mesh = SubResource("Mesh_token")
+scale = Vector3(1.6, 0.75, 0.55)
+material_override = SubResource("Material_rim")
+[node name="Stripe1" type="MeshInstance3D" parent="CrankStation/LimiterFlag"]
+position = Vector3(0.22, 0.23, 0)
+mesh = SubResource("Mesh_token")
+scale = Vector3(1.6, 0.75, 0.55)
+material_override = SubResource("Material_dark")
+
+[node name="ServiceMark" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.45, 2.57)
+mesh = SubResource("Mesh_bar")
+scale = Vector3(2.5, 0.2, 2.5)
+material_override = SubResource("Material_arrow")
+
+[node name="StatusLabel" type="Label3D" parent="."]
+unique_name_in_owner = true
+position = Vector3(0, 2.7, 0)
+text = "СМОТРИ: ТЯЖЁЛАЯ СТОРОНА ТАЩИТ ДИСК"
+font_size = 34
+outline_size = 12
+modulate = Color(0.95, 0.94, 0.82, 1)
+billboard = 1
+
+[node name="Spectator0" type="Node3D" parent="."]
+unique_name_in_owner = true
+position = Vector3(-3.05, 0, 2.55)
+[node name="Body" type="MeshInstance3D" parent="Spectator0"]
+position = Vector3(0, 0.72, 0)
+mesh = SubResource("Mesh_avatar")
+material_override = SubResource("Material_pull")
+[node name="Spectator1" type="Node3D" parent="."]
+unique_name_in_owner = true
+position = Vector3(3.0, 0, 2.7)
+[node name="Body" type="MeshInstance3D" parent="Spectator1"]
+position = Vector3(0, 0.72, 0)
+mesh = SubResource("Mesh_avatar")
+material_override = SubResource("Material_wood")
+[node name="Spectator2" type="Node3D" parent="."]
+unique_name_in_owner = true
+position = Vector3(3.45, 0, 1.35)
+[node name="Body" type="MeshInstance3D" parent="Spectator2"]
+position = Vector3(0, 0.72, 0)
+mesh = SubResource("Mesh_avatar")
+material_override = SubResource("Material_push")
+
+[node name="ClutchLamp" type="OmniLight3D" parent="."]
+unique_name_in_owner = true
+position = Vector3(0, 2.1, 0)
+light_color = Color(0.3, 1, 0.55, 1)
+light_energy = 4.0
+omni_range = 5.0
+visible = false
+
+[node name="PushAudio" type="AudioStreamPlayer3D" parent="CrankStation"]
+unique_name_in_owner = true
+max_distance = 14.0
+[node name="PullAudio" type="AudioStreamPlayer3D" parent="CrankStation"]
+unique_name_in_owner = true
+max_distance = 14.0
+[node name="ClangAudio" type="AudioStreamPlayer3D" parent="CrankStation"]
+unique_name_in_owner = true
+max_distance = 16.0
+[node name="ThumpAudio" type="AudioStreamPlayer3D" parent="DiskVisual"]
+unique_name_in_owner = true
+max_distance = 18.0
+[node name="WhistleAudio" type="AudioStreamPlayer3D" parent="CrankStation"]
+unique_name_in_owner = true
+max_distance = 20.0
+[node name="WeightAudio" type="AudioStreamPlayer3D" parent="Counterweight"]
+unique_name_in_owner = true
+max_distance = 12.0
+[node name="SuccessAudio" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+max_distance = 20.0

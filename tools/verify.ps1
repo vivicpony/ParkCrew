@@ -28,6 +28,10 @@ Write-Host 'Running Carousel Incident 3.0 contract tests...'
 & $Godot --headless --path $Project --script 'res://gameplay/rides/carousel/tests/run_carousel_gate1_tests.gd'
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+Write-Host 'Running isolated Interaction Lab deterministic tests...'
+& $Godot --headless --path $Project --script 'res://interaction_lab/tests/run_interaction_lab_tests.gd'
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
 Write-Host 'Running service, power, and construction-prop integration tests...'
 & $Godot --headless --path $Project --script 'res://tests/service_power_test.gd'
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -27,9 +27,10 @@ sessions are baselines, not successful external iterations.
 Carousel 2.0 is rejected as a player-facing exemplar. Its authority, persistence, authored queue/seats,
 component feedback, witness-reaction, and pre-dispatch cancellation foundations remain useful, but its
 control walls, repeated `E` checklist, fake tool selection, and dead traversal do not count as gameplay.
-Carousel Incident 3.0 replaces that grammar with `Jog & Catch` and `Belt Rodeo`. Even after source and
-automated verification, a blind focused playtest must still prove discovery, readable consequences,
-coordination, and actual fun.
+Carousel Incident 3.0 is an automatically verified source candidate, not an accepted replacement. The
+latest design review found that continuing to guess inside the production Carousel would confound action
+quality with traversal, instructions, park systems, and presentation. Further integration is frozen while
+the isolated Interaction Lab compares three genuinely different physical grammars under `PC-RND-001`.
 
 - [x] Exact 120 × 90 m map and GDD landmark coordinates.
 - [x] Carousel and animated Pirate Ship with shared ride-state framework.
@@ -51,8 +52,14 @@ coordination, and actual fun.
 - [x] Implement and automatically verify the Carousel Incident 3.0 source candidate: compact shared machine
   bay, forward/reverse jog, visible fault-tag and lock-pin timing, alternating ratchet/slip recovery,
   reliable physical belt feed, one service-to-entry transition, and world-readable payoff.
-- [ ] Prove Carousel Incident 3.0 in blind human play: discovery, actual complementary co-op roles,
-  enjoyable causal mistakes, active recovery, readable consequences, and voluntary performative play.
+- [x] Build the isolated Interaction Lab with deterministic `Running Balance`, `Suspended Motor`, and
+  `Living Belt` candidates, exact Flow/Choice and Fun/Juice cards, causal bounded failure responses, and no
+  dependency on the main scene, economy, save, or network. Human recovery timing remains unproven.
+- [ ] Compare all three Interaction Lab candidates with the human protocol in
+  `docs/design/interaction_lab_v1.md`; automated completion must not be reported as fun evidence.
+- [ ] Integrate only a candidate that clears every reject boundary, then prove the resulting Carousel in
+  blind human play: discovery, complementary roles, enjoyable causal mistakes, active recovery, readable
+  consequences, and voluntary performative play.
 - [ ] Rebuild Drink Kiosk as the second exemplar: physical order/preparation/handoff/rear-stock/ice/CO2
   work, a real service-versus-restock decision, cup/fill/ice/CO2 feedback, guest/queue reactions, recoverable
   mistakes, and parallel front/rear work.

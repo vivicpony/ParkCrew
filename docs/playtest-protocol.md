@@ -13,6 +13,7 @@ voluntarily starts day two. `PC-DESIGN-001`, `PC-DESIGN-002`, and `PC-DESIGN-003
 | Headless/unit and save/load | `tools/verify.ps1` | PASS, Godot 4.6.3; includes spatial interaction, yaw-only orientation, Carousel Incident 3.0 contract, service/power/construction-prop, and complete save integration |
 | Carousel 2.0 automated exemplar | Archived regression evidence | DESIGN FAIL; 14 targets and two branches preserved authority/interlocks but still reduced play to a long repeated-`E` checklist and roughly 57 m of mandatory traversal |
 | Carousel Incident 3.0 action exemplar | `tools/verify.ps1` plus focused session below | Automated PASS: action routing, authoritative state, recoverable pin/ratchet mistakes, persistence, spatial contract, and operation interlocks; human fun/discovery evidence pending |
+| Isolated Interaction Lab | `tools/run_interaction_lab.ps1` and `docs/design/interaction_lab_v1.md` | Automated PASS for determinism, public-input reachability, causal bounded failure responses, and scene lifecycle; public recovery timing is proven only for Running Balance, while comparative human fun/recovery evidence remains pending and does not count as a Gate 1 iteration |
 | ENet semantic convergence | `tools/test_network.ps1` | PASS; host + two clients, rain/power/rides/guests/services/staff/construction/economy converged; `.local/network-test/*-20260722-223725-062.log` |
 | Reconnect and controlled host quit/save | `tools/test_network_resilience.ps1` | PASS; fresh reconnect peer ID and isolated save readback; `.local/network-resilience/20260722-223735-073/` |
 | Visible 1920 × 1080 Medium benchmark | `tools/benchmark_gate1.ps1 12` | PASS on current development laptop: 1978/1979 frames ≤16.67 ms (99.95%); avg 6.065, p95 7.227, p99 7.791, max 23.745 ms; `.local/benchmark/gate1-20260722-224344-694.log` |
@@ -52,6 +53,10 @@ Carousel additionally must pass `docs/friendslop-action-principles.md`. More but
 longer route are not acceptance evidence. The focused incident must operate on one shared machine, expose
 direction/timing/rhythm, let a second player change the method rather than only its duration, accept a safe
 mistake as a causal world event, and make recovery active and shorter than five seconds.
+
+Before another production Carousel session, compare the three isolated action grammars using
+`docs/design/interaction_lab_v1.md`. This is an R&D screen, not an external Gate 1 session: it selects what
+is worth integrating and cannot prove the park loop, FTUE, economy, NPC life, network play, or day-two pull.
 
 ## Session setup
 

@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="RunningBalanceDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://interaction_lab/prototypes/running_balance/running_balance_definition.gd" id="1_definition"]
+
+[resource]
+script = ExtResource("1_definition")
+arena_size_m = 8.0
+disk_diameter_m = 4.8
+socket_radius_m = 1.65
+player_radial_limit_m = 2.1
+fault_unit_vectors = Array[Vector2]([Vector2(1, 0), Vector2(0.5, 0.8660254), Vector2(-0.5, 0.8660254), Vector2(-1, 0), Vector2(-0.5, -0.8660254), Vector2(0.5, -0.8660254)])
+fault_strengths = Array[float]([0.78, 0.9, 1.02])
+counterweight_strength = 0.9
+player_radial_influence = 0.18
+correct_stroke_min_interval_s = 0.18
+correct_stroke_max_interval_s = 0.8
+correct_stroke_impulse_rad_s = 0.22
+late_stroke_impulse_rad_s = 0.08
+passive_drag_rad_s2 = 0.08
+brake_deceleration_rad_s2 = 1.2
+maximum_speed_rad_s = 1.6
+work_speed_min_rad_s = 0.8
+work_speed_max_rad_s = 1.25
+maximum_balanced_imbalance = 0.22
+required_stable_time_s = 1.5
+intro_duration_s = 2.0
+intro_speed_rad_s = 0.55
+success_test_duration_s = 3.0
+success_acceleration_duration_s = 1.5
+success_test_speed_rad_s = 1.4
+limiter_trigger_speed_rad_s = 1.45
+limiter_release_speed_rad_s = 1.2
+limiter_deceleration_rad_s2 = 1.5
+limiter_whistle_cooldown_s = 2.0
+pickup_distance_m = 1.4
+socket_snap_distance_m = 0.22
+maximum_socket_release_speed_mps = 1.5
+socket_eject_distance_m = 0.25
+player_move_speed_mps = 1.55
+player_sprint_multiplier = 1.55
+wrong_socket_extra_imbalance = 0.18
+wrong_socket_second_tap_delay_s = 0.22
+tilt_degrees_per_imbalance = 3.8
+maximum_tilt_degrees = 4.0
+tilt_visible_speed_min_rad_s = 0.35
+tilt_full_speed_rad_s = 1.05
+token_slide_speed_mps = 0.18
+token_return_friction_per_s = 0.7
+token_slide_tilt_threshold_degrees = 1.0

@@ -54,3 +54,7 @@ statistical technical thresholds, packet-loss behavior, or human outcomes in GDD
 The human criteria and kill criteria in
 [`docs/playtest-protocol.md`](docs/playtest-protocol.md) must be evaluated across two meaningful playtest
 iterations before Gate 2 production is considered.
+
+## License
+
+[MIT for the listed original source code only](LICENSE-CODE.md). Art, audio, branding, design documents, reference materials, and other excluded content are not covered by MIT. Third-party material retains its own terms.
